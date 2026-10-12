@@ -1,25 +1,32 @@
-# Hartwell Labs — Engineering Docs
+# Hartwell Labs — Documentation
 
-![Hartwell Labs](https://raw.githubusercontent.com/BartoszOsiej/BartoszOsiej/stats/svg/banner-dark.svg)
-
-Living technical documentation, maintained next to the code.
+Engineering documentation for the products we build and maintain. Written from the source, kept next to the code.
 
 ## Products
 
-| Project | Line | Repository |
+| Product | Domain | Documentation |
 |---|---|---|
-| **Talus Process Monitor** | endpoint security (Rust + eBPF) | [talus-process-monitor](https://github.com/BartoszOsiej/talus-process-monitor) |
-| **TrustNode** | trusted compute / PoH | [trustnode](https://github.com/BartoszOsiej/trustnode) |
-| **Externum** | programming language | [externum](https://github.com/BartoszOsiej/externum) |
-| **Scryer** | intelligence platform | — |
-| **Photoscrub** | metadata scrubbing | [photoscrub](https://github.com/BartoszOsiej/photoscrub) |
+| **Talus Process Monitor** | Endpoint security · Rust + eBPF | [Overview](projects/talus-process-monitor) · [Architecture](projects/talus-process-monitor/architecture) · [Operations](projects/talus-process-monitor/operations) · [Licensing](projects/talus-process-monitor/licensing) |
+| **TrustNode** | Trusted compute · proof-of-history | [Overview](projects/solana-validator) |
+| **Externum** | Self-hosted programming language | [Overview](projects/externum) · [Architecture](projects/externum/architecture) · [Compiler](projects/externum/compiler) · [Syntax](projects/externum/syntax) |
+| **CyberForge** | Security tooling suite | [Overview](projects/cybersec-tools) · [ShadowScan](projects/cybersec-tools/shadowscan) · [PacketEye](projects/cybersec-tools/packeteye) · [NetRecon](projects/cybersec-tools/netrecon) · [HashSleuth](projects/cybersec-tools/hashsleuth) |
+| **PQBit** | Post-quantum Bitcoin | [Overview](projects/pqbit) |
+| **VIVIA** | Game engine | [Overview](projects/nv2-engine) · [Architecture](projects/nv2-engine/architecture) · [Performance](projects/nv2-engine/performance) |
+| **Meshcore** | Peer-to-peer mesh chat | [Overview](projects/n2-mesh) · [Architecture](projects/n2-mesh/architecture) |
+| **Aurora** | Browser operating system | [Overview](projects/aurora-os) · [Architecture](projects/aurora-os/architecture) |
+| **Novactorio** | Browser factory game | [Overview](projects/factorio-web-game) · [Backend](projects/factorio-web-game/backend) |
+| **Promptbox** | Prompt inbox | [Overview](projects/prompt-inbox) |
+| **LinkShort** | URL shortener service | [Overview](projects/fastapi-url) · [API reference](projects/fastapi-url/api-reference) · [Deployment](projects/fastapi-url/deployment) |
 
-## Pages
+## Guides
 
-- [Architecture](Architecture)
-- [Operations](Operations)
-- [Security](Security)
-- [Licensing](Licensing)
+- [Quality Assurance](quality-assurance) — automated test sweep across every project.
+- [Research & Development](research-and-development) — open-access work with persistent DOIs.
+- [Energy Research](energy-research) — a three-paper series on the energy transition.
+- [PDF Translator](pdf-translator) — read and translate PDFs in the browser.
+- [Test Suites](tests) — per-module breakdowns and benchmarks.
+- [Update Flow](update-flow) — how commits flow to releases and documentation.
 
 ---
-_Rendered from this repository's wiki; served on `wiki.hartwell-labs.pl` via Cloudflare Workers._
+
+_Hartwell Labs — independent engineering company, Szczecin, Poland._

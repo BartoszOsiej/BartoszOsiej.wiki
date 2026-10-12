@@ -1,30 +1,28 @@
-## Hartwell Labs Docs
+## Hartwell Labs — Documentation
 
-- [Home](Home)
+- [Overview](Home)
+- [Projects](projects)
 
 ### Guides
 
-- [energy](energy)
-- [qa](qa)
-- [rd](rd)
-- [tests](tests)
-- [translator](translator)
-- [update-flow](update-flow)
+- [Quality Assurance](quality-assurance)
+- [Research & Development](research-and-development)
+- [Energy Research](energy-research)
+- [PDF Translator](pdf-translator)
+- [Test Suites](tests)
+- [Update Flow](update-flow)
 
-### Projects
+### Products
 
-- [Aurora Os](projects/aurora-os)
-- [Cybersec Tools](projects/cybersec-tools)
-- [Externum](projects/externum)
-- [Factorio Web Game](projects/factorio-web-game)
-- [Fastapi Url](projects/fastapi-url)
-- [N2 Mesh](projects/n2-mesh)
-- [Nv2 Engine](projects/nv2-engine)
-- [Pqbit](projects/pqbit)
-- [Pqguard](projects/pqguard)
-- [Prompt Inbox](projects/prompt-inbox)
-- [Solana Validator](projects/solana-validator)
 - [Talus Process Monitor](projects/talus-process-monitor)
-
-- [All projects](projects)
-
+- [TrustNode](projects/solana-validator)
+- [Externum](projects/externum)
+- [CyberForge](projects/cybersec-tools)
+- [PQBit](projects/pqbit)
+- [VIVIA](projects/nv2-engine)
+- [Meshcore](projects/n2-mesh)
+- [Aurora](projects/aurora-os)
+- [Novactorio](projects/factorio-web-game)
+- [Promptbox](projects/prompt-inbox)
+- [LinkShort](projects/fastapi-url)
+- [PQGuard](projects/pqguard)
