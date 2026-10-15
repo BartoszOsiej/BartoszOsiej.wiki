@@ -15,6 +15,7 @@ Legend: ✅ pass · ⚠️ partial (see notes) · ❌ fail
 | 2 | [CyberForge](#cybersec-toolkit-cybersec-tools) | `cargo test --workspace` | 29 | 29 | 0 | 0 | ✅ | [tests](/docs/projects/cybersec-tools/tests/) |
 | 3 | [Talus](#talus-process-monitor-talus-process-monitor) | `cargo test` | 95 | 95 | 0 | 0 | ✅ | [tests](/docs/projects/talus-process-monitor/tests/) |
 | 4 | [Externum](#externum-externum) | `unittest discover` | 120 | 120 | 0 | 0 | ✅ | [tests](/docs/projects/externum/tests/) |
+| 5 | [Aurora](#aurora-os-aurora-os) | `npm test` + `tsc` | 56 | 56 | 0 | 0 | ✅ | [tests](/docs/projects/aurora-os/tests/) |
 | 6 | [Novactorio](#novactorio--factorio-web-game-factorio-web-game) | typecheck + build + lint | — | — | — | — | ✅ | [tests](/docs/projects/factorio-web-game/tests/) |
 | 7 | [LinkShort](#linkshort--fastapi-url-shortener-fastapi-url) | `pytest tests/` | 15 | 15 | 0 | 0 | ✅ | [tests](/docs/projects/fastapi-url/tests/) |
 | 8 | [Meshcore](#n2-mesh-n2-mesh) | `npm test` | 22 | 22 | 0 | 0 | ✅ | [tests](/docs/projects/n2-mesh/tests/) |
