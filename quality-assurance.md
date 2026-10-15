@@ -15,13 +15,12 @@ Legend: ✅ pass · ⚠️ partial (see notes) · ❌ fail
 | 2 | [CyberForge](#cybersec-toolkit-cybersec-tools) | `cargo test --workspace` | 29 | 29 | 0 | 0 | ✅ | [tests](/docs/projects/cybersec-tools/tests/) |
 | 3 | [Talus](#talus-process-monitor-talus-process-monitor) | `cargo test` | 95 | 95 | 0 | 0 | ✅ | [tests](/docs/projects/talus-process-monitor/tests/) |
 | 4 | [Externum](#externum-externum) | `unittest discover` | 120 | 120 | 0 | 0 | ✅ | [tests](/docs/projects/externum/tests/) |
-| 5 | [Aurora](#aurora-os-aurora-os) | `npm test` + `tsc` | 56 | 56 | 0 | 0 | ✅ | [tests](/docs/projects/aurora-os/tests/) |
 | 6 | [Novactorio](#novactorio--factorio-web-game-factorio-web-game) | typecheck + build + lint | — | — | — | — | ✅ | [tests](/docs/projects/factorio-web-game/tests/) |
 | 7 | [LinkShort](#linkshort--fastapi-url-shortener-fastapi-url) | `pytest tests/` | 15 | 15 | 0 | 0 | ✅ | [tests](/docs/projects/fastapi-url/tests/) |
 | 8 | [Meshcore](#n2-mesh-n2-mesh) | `npm test` | 22 | 22 | 0 | 0 | ✅ | [tests](/docs/projects/n2-mesh/tests/) |
 | 9 | [Docs — this site](#docs--this-site) | `npm run build` | — | — | — | — | ✅ | [tests](/docs/tests/) |
 
-**Σ 350 automated tests · 349 passed · 0 failed** (+ build/lint/typecheck
+**Σ 294 automated tests · 293 passed · 0 failed** (+ build/lint/typecheck
 gates on the web projects).
 
 > 🧪 Every project also has a dedicated **animated tests page** (EN:
@@ -141,20 +140,6 @@ Reproduce: `cargo test`
 | `TestTernaryAndUnpacking` | Extra: ternary expressions, tuple-unpacking swaps | 2 | ✅ |
 
 Reproduce: `python3 -m unittest discover -s tests`
-
----
-
-## Aurora (`AURORA-OS`)
-
-**56/56 core assertions** (31 test cases: EventBus, FileSystem, shell
-interpreter) · TypeScript typecheck clean. [Animated page](/docs/projects/aurora-os/tests/)
-
-| Area | Tests | Result |
-|---|---|---|
-| Core logic (`npm test`, Node harness) | 56 | ✅ 56 passed, 0 failed |
-| TypeScript (`tsc -p tsconfig.json`) | — | ✅ 0 errors |
-
-Reproduce: `npm test`
 
 ---
 
