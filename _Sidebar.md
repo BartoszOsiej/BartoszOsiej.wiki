@@ -22,6 +22,7 @@
 - [PQBit](projects/pqbit)
 - [VIVIA](projects/nv2-engine)
 - [Meshcore](projects/n2-mesh)
+- [Aurora](projects/aurora-os)
 - [Novactorio](projects/factorio-web-game)
 - [Promptbox](projects/prompt-inbox)
 - [LinkShort](projects/fastapi-url)

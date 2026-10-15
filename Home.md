@@ -15,6 +15,7 @@ Engineering documentation for the products we build and maintain. Written from t
 | **PQBit** | Post-quantum Bitcoin | [Overview](projects/pqbit) |
 | **VIVIA** | Game engine | [Overview](projects/nv2-engine) · [Architecture](projects/nv2-engine/architecture) · [Performance](projects/nv2-engine/performance) |
 | **Meshcore** | Peer-to-peer mesh chat | [Overview](projects/n2-mesh) · [Architecture](projects/n2-mesh/architecture) |
+| **Aurora** | Browser operating system | [Overview](projects/aurora-os) · [Architecture](projects/aurora-os/architecture) · [User guide](projects/aurora-os/user-guide) · [Tests](projects/aurora-os/tests) |
 | **Novactorio** | Browser factory game | [Overview](projects/factorio-web-game) · [Backend](projects/factorio-web-game/backend) |
 | **Promptbox** | Prompt inbox | [Overview](projects/prompt-inbox) |
 | **LinkShort** | URL shortener service | [Overview](projects/fastapi-url) · [API reference](projects/fastapi-url/api-reference) · [Deployment](projects/fastapi-url/deployment) |

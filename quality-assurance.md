@@ -20,7 +20,7 @@ Legend: ✅ pass · ⚠️ partial (see notes) · ❌ fail
 | 8 | [Meshcore](#n2-mesh-n2-mesh) | `npm test` | 22 | 22 | 0 | 0 | ✅ | [tests](/docs/projects/n2-mesh/tests/) |
 | 9 | [Docs — this site](#docs--this-site) | `npm run build` | — | — | — | — | ✅ | [tests](/docs/tests/) |
 
-**Σ 294 automated tests · 293 passed · 0 failed** (+ build/lint/typecheck
+**Σ 350 automated tests · 349 passed · 0 failed** (+ build/lint/typecheck
 gates on the web projects).
 
 > 🧪 Every project also has a dedicated **animated tests page** (EN:
@@ -140,6 +140,18 @@ Reproduce: `cargo test`
 | `TestTernaryAndUnpacking` | Extra: ternary expressions, tuple-unpacking swaps | 2 | ✅ |
 
 Reproduce: `python3 -m unittest discover -s tests`
+
+---
+
+## Aurora (`AURORA-OS`)
+
+**56/56 core assertions** (31 test cases: EventBus, FileSystem, shell
+interpreter) · TypeScript typecheck clean. [Animated page](/docs/projects/aurora-os/tests/)
+
+| Area | Tests | Result |
+|---|---|---|
+| Core logic (`npm test`, Node harness) | 56 | ✅ 56 passed, 0 failed |
+| TypeScript (`tsc -p tsconfig.json`) | — | ✅ 0 errors |
 
 ---
 
