@@ -33,6 +33,32 @@ cosign verify-blob talus-x86_64-linux.tar.gz \
 | `--plain` | off | Plain-text log lines. |
 | `--diagnose` | off | 5-second self-diagnostic, then exit. |
 | `-b, --bpf <PATH>` | auto | Path to a pre-compiled eBPF object file. |
+| `--ignore-comm <NAME>` | none | Repeatable. Suppress burst alerts for this kernel `comm` (e.g. `hyprctl`). Events are still counted; only the alert is skipped. The comm is also hidden from the process-tree panel unless `--show-ignored` is passed. |
+| `--show-ignored` | off | Render in the process tree the processes whose `comm` was suppressed by `--ignore-comm`. Hidden by default. |
+| `--tui` | off | Force the terminal UI even when stdout is not a terminal. |
+
+## Suppress benign bursts
+
+Talus raises an alert when a single process opens more than `--alert-threshold`
+files in the 1-second window (default `50`). Desktop shells and their helpers
+(`quickshell`, `hyprctl`, `sh`, `pgrep`, `timeout`, …) routinely open several
+files a second and will flood the panel if left unchecked. Two levers fix it:
+
+1. Leave `--alert-threshold` at its default `50` so ordinary system daemons
+   (systemd, dbus, journald, …) never trip it — only real bursts
+   (>50 opens/sec from one PID) alert.
+2. Add the noisy names to `--ignore-comm` (repeatable, matched against the
+   kernel `comm`). Ignored processes are still counted and audited; only their
+   alert is skipped, and (by default) they are hidden from the process-tree
+   panel. Pass `--show-ignored` to surface them when triaging.
+
+```bash
+sudo talus monitor --tui --alert-threshold 50 \
+  --ignore-comm sh --ignore-comm bash --ignore-comm pgrep --ignore-comm hyprctl \
+  --ignore-comm timeout --ignore-comm modprobe --ignore-comm quickshell \
+  --ignore-comm cat --ignore-comm grep --ignore-comm echo
+# add --show-ignored to keep the suppressed comms visible in the tree
+```
 
 ## Configuration file
 
