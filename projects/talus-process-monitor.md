@@ -1,7 +1,5 @@
 # 🛰️ Talus
 
-<a class="tests-cta" href="./tests">🧪 View animated test results — 95/95 →</a>
-
 **eBPF endpoint security agent for Linux — detect ransomware behaviour, respond at the kernel edge.**
 
 Talus traces `execve`, `openat`, `connect`, `accept`, `sendto` and `recvfrom`
