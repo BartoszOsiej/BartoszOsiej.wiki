@@ -51,13 +51,16 @@ See the [full architecture](/docs/projects/talus-process-monitor/architecture) f
 ## 🚀 Quick start
 
 ```bash
-# Distro-aware installer (apt, dnf, pacman, zypper, apk, xbps)
+# Enterprise: guided installer (license or trial), systemd, dashboard
+curl -fsSL https://raw.githubusercontent.com/Hartwell-Labs/talus-process-monitor/master/installer/install-talus.sh | sudo bash
+
+# Community (MIT): source build
 ./install.sh                       # user-local install to ~/.local
 ./install.sh --system              # system-wide install to /usr/local
 
 # Or build manually
 ./build.sh
-sudo target/release/process-monitor
+sudo target/release/talus-monitor
 ```
 
 ## 🖥️ Usage
@@ -108,22 +111,24 @@ for the license terms.
 
 ## 📦 Project layout
 
-```
+```text
 talus-process-monitor/
-├── process-monitor/          # Userspace: monitor core + TUI + web + FFI + licensing
-│   └── src/
-│       ├── main.rs           # CLI, mode selection, signal handling
-│       ├── monitor.rs        # eBPF loading, perf reader, sliding-window tracker
-│       ├── license.rs        # Ed25519 license verification, activation, feature gating
-│       ├── audit.rs          # Tamper-evident hash-chain audit log
-│       └── tui.rs            # 7-panel frankentui (ftui) cyberpunk interface
+├── src/                      # Userspace: monitor core, TUI, web, licensing
+│   ├── main.rs               # CLI, mode selection, signal handling
+│   ├── monitor.rs            # eBPF loading, perf reader, sliding window
+│   ├── license.rs            # Ed25519 verification, activation, gating
+│   ├── audit.rs              # Tamper-evident hash-chain audit log
+│   └── tui.rs                # 7-panel FrankenTUI interface
 ├── process-monitor-ebpf/     # Kernel side (#![no_std], aya-ebpf)
-│   └── src/main.rs           # tracepoint hooks → PerfEventArray
+├── installer/                # Talus Enterprise installer (TUI + --no-tui)
 ├── license-keygen/           # Owner-only keygen CLI (keys live outside the repo)
 ├── license-server/           # Cloudflare Worker + D1 activation backend
+├── pypi/                     # talus-process-monitor wrapper
+├── talus-tauri/              # Desktop dashboard
+├── go-web/                   # Local Go dashboard
 ├── scripts/                  # issue / revoke / list-activations / health-check
-├── build.sh                  # Build script (nightly for eBPF, stable for TUI)
-├── install.sh                # Distro-aware installer / uninstaller
+├── build.sh                  # Build script (nightly for eBPF, stable for userspace)
+├── install.sh                # Community installer / uninstaller
 └── ARCHITECTURE.md           # Full design document (incl. licensing subsystem)
 ```
 

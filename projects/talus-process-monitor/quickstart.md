@@ -1,75 +1,80 @@
 # Talus — Quickstart
 
-Get Talus Process Monitor from zero to detecting and killing ransomware on one
-Linux host in five minutes.
+From zero to a monitored Linux host in about five minutes.
 
 ## 1. Requirements
 
-- Linux 5.8+ (eBPF CO-RE) with `clang` and LLVM installed for builds, or grab a
-  pre-built release binary — see [Download](configuration.md#download).
-- Root privileges are required to attach eBPF tracepoints (`CAP_BPF` /
-  `CAP_PERFORM` or `sudo`).
+- Linux **x86_64**, kernel **5.8+** with eBPF CO-RE and BTF.
+- **root** — eBPF attach and the systemd unit need it.
+- Network for license activation and the Enterprise binary download.
+- `curl` for the bootstrap; `systemd` for the service install.
 
 ## 2. Install
 
-```bash
-# Pre-built binary (easiest). Latest release:
-curl -sSfL https://github.com/BartoszOsiej/talus-process-monitor/releases \
-  | talus install   # or grab the .tar.gz and run sha256sum -c
-
-# From package registry
-pip install talus-process-monitor
-```
-
-## 3. Run (monitor-only, no kill)
+Enterprise (guided TUI; asks for a license or runs in trial mode):
 
 ```bash
-sudo talus monitor
+curl -fsSL https://raw.githubusercontent.com/Hartwell-Labs/talus-process-monitor/master/installer/install-talus.sh | sudo bash
 ```
 
-Talus attaches to `execve`, `openat`, `unlink`, etc. and scores per-process
-filesystem activity in a rolling one-second window. You will see the live TUI:
-
-```
-process | opens/s | action
-sshd    | 0       | —
-cpwd    | 412     | —
-```
-
-## 4. Activate the Enterprise license
-
-A 30-day Enterprise trial is active on first run — no key required. For a
-paid key:
+Trial without a key:
 
 ```bash
-talus license activate <YOUR-LICENSE-KEY>
-talus license show          # prints tier / organisation / expiry
+curl -fsSL https://raw.githubusercontent.com/Hartwell-Labs/talus-process-monitor/master/installer/install-talus.sh | sudo bash -s -- --skip-license
 ```
 
-Activation binds the license to one machine via a fingerprint derived from the
-hostname, CPU model, MAC addresses and `/etc/machine-id`. One key per seat;
-moving a machine is `deactivate` then `activate` again (see
-[Licensing & fleet](fleet.md)).
-
-## 5. Enable real response
+Community edition (MIT):
 
 ```bash
-sudo talus monitor --auto-kill        # SIGKILL processes above the threshold
+pip install talus-process-monitor && talus-monitor install
 ```
 
-Enterprise-only features (`--web`, `--memlp`) are unlocked once the license is
-activated and verified.
+The installer verifies the download, activates the license, installs
+`talus-monitor-enterprise` to `/usr/local/bin`, adds the `talus` symlink,
+starts `talus-monitor.service`, and checks the dashboard.
 
-## 6. Verify it caught the attack
-
-Talus ships with a built-in self-test that simulates mass encryption without
-harming the host:
+## 3. Run
 
 ```bash
-sudo talus monitor --diagnose
+sudo talus monitor              # live TUI
+sudo talus monitor --json       # machine-readable NDJSON
+sudo talus monitor --diagnose   # end-to-end self-test
 ```
+
+Talus attaches to `execve`, `openat`, `connect`, `accept`, `sendto` and
+`recvfrom`, and scores per-process file activity in a one-second window.
+
+## 4. License
+
+```bash
+sudo talus license show
+sudo talus license activate <YOUR-LICENSE-KEY>
+```
+
+The 30-day Enterprise trial starts on first run. Activation binds the license
+to the machine; moving it is `deactivate` then `activate` on the new host. See
+[Licensing & fleet](fleet.md).
+
+## 5. Response mode
+
+```bash
+sudo talus monitor --auto-kill --alert-threshold 100
+```
+
+`--auto-kill` is Enterprise. Start without it, confirm the threshold against
+your workload, then enable response.
+
+## 6. Verify the dashboard
+
+```bash
+curl -s http://127.0.0.1:8080/api/v1/stats | jq .
+journalctl -fu talus-monitor
+```
+
+Installation details, checksum verification and uninstall:
+[Installation](projects/talus-process-monitor/installation.md).
 
 ---
 
-[← Talus Process Monitor overview](https://hartwell-labs.pl/talus-process-monitor/)
-· Documentation: [https://wiki.hartwell-labs.pl/projects/talus-process-monitor/](https://wiki.hartwell-labs.pl/projects/talus-process-monitor/)
+[← Talus Process Monitor overview](projects/talus-process-monitor.md)
+· Wiki: [wiki.hartwell-labs.pl](https://wiki.hartwell-labs.pl/projects/talus-process-monitor/)

@@ -1,123 +1,150 @@
-# 📦 talus-process-monitor — installation & operations
+# 📦 Talus — installation & operations
 
-Move this page from the company website into the wiki (15.10.2026): the site
-kept a second, drifting copy of install instructions. **The wiki is the single
-source of truth for documentation.**
-
-Current stable release: **v0.8.3** (2026-10-01). Available from PyPI, as a
-container image and as release binaries.
+**The wiki is the single source of truth for Talus documentation.** This page
+matches release **v0.8.3** and the current repository layout.
 
 ---
 
-## 📦 Install
+## ✅ Requirements
 
-### From PyPI
+| | |
+|---|---|
+| OS | Linux **x86_64** (aarch64 installer asset not published yet) |
+| Kernel | **5.8+** with eBPF + BTF (`/sys/kernel/btf/vmlinux`) |
+| Privileges | **root** for the systemd install and for attaching eBPF programs |
+| systemd | required by the installer (binary-only install is possible without it) |
+| Network | needed for activation and for downloading the Enterprise binary |
 
-The Python package ships the monitor binary plus bindings. Requires a Linux host
-with eBPF support (kernel **5.8+** recommended).
+`sudo talus-installer` runs five checks before it changes anything: root,
+kernel, tracefs, free space in `/usr/local`, and systemd.
+
+---
+
+## 🚀 Enterprise installer (recommended)
+
+The bootstrap downloads the installer from GitHub Releases, verifies its
+SHA-256 and then runs it:
 
 ```bash
-pip install talus-process-monitor
+curl -fsSL https://raw.githubusercontent.com/Hartwell-Labs/talus-process-monitor/master/installer/install-talus.sh | sudo bash
 ```
 
-### Container image
+Trial mode (no license key):
 
-Public image on GitHub Container Registry:
+```bash
+curl -fsSL https://raw.githubusercontent.com/Hartwell-Labs/talus-process-monitor/master/installer/install-talus.sh | sudo bash -s -- --skip-license
+```
+
+Non-interactive, key read from stdin (never visible in `ps`):
+
+```bash
+curl -fsSL https://raw.githubusercontent.com/Hartwell-Labs/talus-process-monitor/master/installer/install-talus.sh | sudo bash -s -- --no-tui --license-key-stdin < key.txt
+```
+
+Or download the release asset manually:
+
+```bash
+curl -LO https://github.com/Hartwell-Labs/talus-process-monitor/releases/download/v0.8.3/talus-installer
+curl -LO https://github.com/Hartwell-Labs/talus-process-monitor/releases/download/v0.8.3/checksums-sha256.txt
+sha256sum -c checksums-sha256.txt
+chmod +x talus-installer
+sudo ./talus-installer
+```
+
+The installer:
+
+1. activates the license (or skips it in trial mode),
+2. installs `talus-monitor-enterprise` to `/usr/local/bin` with an atomic
+   rename and keeps `.bin.prev` for rollback,
+3. creates `/usr/local/bin/talus` as a symlink,
+4. writes and starts `talus-monitor.service`,
+5. verifies the unit and the dashboard.
+
+If no local Enterprise binary is present, it downloads the tier artifact from
+the license server after activation and verifies the hash before installing.
+
+Remove everything later:
+
+```bash
+sudo talus-installer --uninstall          # add --dry-run to see the list first
+```
+
+---
+
+## 🧰 Community edition (MIT)
+
+The detection engine is MIT and can be installed from PyPI or the container
+image:
+
+```bash
+pip install talus-process-monitor && talus-monitor install
+```
 
 ```bash
 docker pull ghcr.io/hartwell-labs/talus-process-monitor:latest
 ```
 
-### Release binaries
+From source (distro-aware script, user-local or `--system`):
 
-Every release ships a static binary with its SPDX SBOM and build attestation:
-
-```text
-# release assets (example: v0.8.3)
-process-monitor        # static Linux binary
-sbom.spdx.json         # software bill of materials (SPDX)
-attestation.jsonl      # build provenance
-LICENSE
-README.md
+```bash
+./install.sh              # ~/.local/bin
+./install.sh --system     # /usr/local (root)
 ```
 
-Downloads: [GitHub Releases](https://github.com/Hartwell-Labs/talus-process-monitor/releases)
+Release assets: `talus-tui` (static binary), `talus-web`,
+`process-monitor-ebpf`, `talus-sbom-cyclonedx.json`, `checksums-sha256.txt`,
+`*.sig`, attestation bundles.
+Downloads: [GitHub Releases](https://github.com/Hartwell-Labs/talus-process-monitor/releases).
 
 ---
 
-## 🎛️ CLI reference (essentials)
-
-All flags live in `talus --help`. Since v0.8.3 `monitor` flags are also accepted
-at the top level — both forms below are equivalent:
+## 🎛️ CLI essentials
 
 ```bash
-sudo talus --web 10.0.0.5:8443 --alert-threshold 40
-sudo talus monitor --web 10.0.0.5:8443 --alert-threshold 40
+sudo talus monitor                      # TUI (default on a terminal)
+sudo talus monitor --json               # NDJSON for pipelines
+sudo talus monitor --plain              # plain log
+sudo talus monitor --diagnose           # 5-second self-test, PASS/FAIL per subsystem
+sudo talus monitor --alert-threshold 100
 ```
 
 | Flag | What it does |
 |---|---|
-| `--web ADDR` | Dashboard + REST API + WebSocket over TLS (self-signed embedded cert by default) |
-| `--http` | Plain HTTP for the dashboard (local/lab use only) |
+| `--web ADDR` | Dashboard + REST API + WebSocket (Enterprise; plain HTTP — use a reverse proxy for TLS) |
 | `--auto-kill` | Response mode: SIGKILL on verdict (Enterprise) |
-| `--alert-threshold N` | Opens/s per process that fires the verdict (0 disables; signed tuning profile wins when installed) |
-| `--canary PATH` | Arm a decoy path; any read is an immediate sev-2 alert, zero false positives by construction |
-| `--sweep` | CANARY + MASS_DELETE + EXFIL_SPIKE detectors (CI edition) |
-| `--siem-sink SPEC` | Forward events: `rfc5424\|cef\|json@tcp://host:port` (repeatable) |
-| `--diagnose` | 5-second end-to-end self-diagnostic, prints PASS/FAIL per subsystem |
+| `--alert-threshold N` | Opens/s per process that fires the verdict (0 disables) |
+| `--canary PATH` | Arm a decoy path; any read is an immediate sev-2 alert |
+| `--ignore-comm NAME` | Suppress burst alerts for trusted, busy programs (repeatable) |
+
+Community CLI uses `talus-monitor` instead of `talus`.
 
 ---
 
-## 🖥️ Dashboard & API
-
-With `--web` the agent serves a triage-first dashboard, a REST API and a
-WebSocket event stream on `https://ADDR` (rustls, embedded self-signed
-certificate — trust it once in the browser, or pass `--tls-cert` / `--tls-key`).
+## 🖥️ Dashboard
 
 ```bash
-# verify the agent is healthy and licensed
-curl -k https://10.0.0.5:8443/api/v1/stats | jq .
-# fields: events total, events/s, uptime, agent coverage, security posture
+# service unit starts it on loopback
+curl -s http://127.0.0.1:8080/api/v1/stats | jq .
 ```
 
-The dashboard answers "is anything wrong right now?" in five seconds: CRITICAL
-banner when alerts are open, events/s, agent coverage and an overall SECURITY
-POSTURE indicator — before you read a single event row. Event noise is
-aggregated client- and server-side (per-file open bursts collapse into a rate
-badge, max 200 live rows).
-
----
-
-## 🎚️ Tuning & detectors
-
-Thresholds are signed into tuning profiles (`talus tuning ...`) so the fleet
-policy is verifiable, not tribal knowledge. Deployment-class presets
-(`--sector healthcare|energy|water|government|...`) set conservative detector
-defaults per vertical; explicit flags always win over presets.
-
-| Detector | Behaviour |
-|---|---|
-| **Canary** | Decoy paths; reads are alerts by construction, no tuning needed |
-| **Mass-delete** | Ransomware-style unlink bursts outside known installers |
-| **Exfil spike** | Loud per-process egress; pair with SIEM sinks for forensics |
-| **Slow-drip** | Hourly windows for drip/whale/crescendo exfiltration patterns |
+The dashboard is served on **http://127.0.0.1:8080/** by default. It is not
+exposed on external interfaces unless you change the bind address; if you do,
+set `TALUS_WEB_AUTH=1` so the REST API and dashboard require the bearer token.
 
 ---
 
 ## 🔑 Licensing
 
-The detection engine is MIT. The response path, dashboard and
-SIEM/Kafka/ClickHouse/MemGraph sinks require an Enterprise key
-(**$50/node/year**). Air-gapped environments activate fully offline:
+Activation binds the license to the machine and caches it locally:
 
 ```bash
-# air-gap activation (3 steps, zero network on the target)
-talus license challenge --out challenge.json        # 1. machine-bound challenge
-# 2. send challenge.json to the license owner (offline media)
-talus license import-response --file response.json  # 3. owner-signed response activates
+sudo talus license activate <KEY>
+sudo talus license show
 ```
 
-License audit log integrity: `talus license verify-audit` (hash-chained).
+A 30-day Enterprise trial starts on first run. Air-gapped activation uses the
+offline challenge/response flow. See [Licensing](licensing) and
+[Fleet](fleet) for seat handling, revocation and cache details.
 
 ---
 
@@ -126,4 +153,3 @@ License audit log integrity: `talus license verify-audit` (hash-chained).
 - [Overview](.) · [Architecture](architecture) · [Operations](operations) ·
   [Security](security) · [Maturity](maturity) · [Licensing](licensing) ·
   [Tests](tests)
-- Field Guide on the website: https://hartwell-labs.pl/talus-process-monitor/field-guide.html
