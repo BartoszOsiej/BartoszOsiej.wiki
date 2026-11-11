@@ -110,11 +110,11 @@ sudo talus monitor --alert-threshold 100
 
 | Flag | What it does |
 |---|---|
-| `--web ADDR` | Dashboard + REST API + WebSocket (Enterprise; plain HTTP — use a reverse proxy for TLS) |
+| `--web ADDR` | Dashboard + REST API + WebSocket (Enterprise; HTTPS with an auto-generated self-signed certificate) |
 | `--auto-kill` | Response mode: SIGKILL on verdict (Enterprise) |
 | `--alert-threshold N` | Opens/s per process that fires the verdict (0 disables) |
-| `--canary PATH` | Arm a decoy path; any read is an immediate sev-2 alert |
 | `--ignore-comm NAME` | Suppress burst alerts for trusted, busy programs (repeatable) |
+| `--memlp` | Enable the built-in MeMLP neural detection engine |
 
 Community CLI uses `talus-monitor` instead of `talus`.
 
@@ -124,12 +124,15 @@ Community CLI uses `talus-monitor` instead of `talus`.
 
 ```bash
 # service unit starts it on loopback
-curl -s http://127.0.0.1:8080/api/v1/stats | jq .
+curl -sk https://127.0.0.1:8080/api/v1/stats | jq .
 ```
 
-The dashboard is served on **http://127.0.0.1:8080/** by default. It is not
-exposed on external interfaces unless you change the bind address; if you do,
-set `TALUS_WEB_AUTH=1` so the REST API and dashboard require the bearer token.
+The dashboard is served over **TLS on https://127.0.0.1:8080/** by default. The
+certificate is generated automatically and is self-signed, so browsers and
+`curl` need `-k` (or an explicit trust exception) until you put a trusted
+certificate in front of it. It is not exposed on external interfaces unless you
+change the bind address; if you do, set `TALUS_WEB_AUTH=1` so the REST API and
+dashboard require the bearer token.
 
 ---
 

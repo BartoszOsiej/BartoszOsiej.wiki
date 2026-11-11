@@ -67,9 +67,12 @@ your workload, then enable response.
 ## 6. Verify the dashboard
 
 ```bash
-curl -s http://127.0.0.1:8080/api/v1/stats | jq .
+curl -sk https://127.0.0.1:8080/api/v1/stats | jq .
 journalctl -fu talus-monitor
 ```
+
+The dashboard uses HTTPS with a self-signed certificate, hence `-k`; open
+<https://127.0.0.1:8080/> and accept the certificate warning.
 
 Installation details, checksum verification and uninstall:
 [Installation](installation.md).
