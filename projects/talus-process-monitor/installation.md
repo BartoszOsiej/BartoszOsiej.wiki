@@ -96,6 +96,26 @@ Release assets: `talus-tui` (static binary), `talus-web`,
 `*.sig`, attestation bundles.
 Downloads: [GitHub Releases](https://github.com/Hartwell-Labs/talus-process-monitor/releases).
 
+### Download mirror
+
+Artifacts are also served from Cloudflare R2 at
+`https://download.hartwell-labs.pl`:
+
+| Line | URL | Access |
+|---|---|---|
+| MIT | `https://download.hartwell-labs.pl/mit/0.8.4/talus-monitor` | public, immutable, edge-cached |
+| Enterprise | `https://download.hartwell-labs.pl/enterprise/0.8.4/talus-monitor-enterprise` | requires `X-Talus-License` |
+
+The Enterprise path verifies the key signature, checks that the licence exists,
+is not revoked or expired, and has `tier = enterprise`. The bucket itself is
+private: there is no public bucket URL, so the licence check cannot be bypassed.
+
+```bash
+curl -fLO https://download.hartwell-labs.pl/mit/0.8.4/talus-monitor
+curl -fLO -H "X-Talus-License: $TALUS_LICENSE" \
+  https://download.hartwell-labs.pl/enterprise/0.8.4/talus-monitor-enterprise
+```
+
 ---
 
 ## 🎛️ CLI essentials
