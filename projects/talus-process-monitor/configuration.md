@@ -22,7 +22,7 @@ cosign verify-blob talus-x86_64-linux.tar.gz \
 
 | Flag | Default | Purpose |
 |---|---|---|
-| `--alert-threshold <N>` | `50` | Alert when _N+_ files opened within the 1s window. |
+| `--alert-threshold <N>` | `50` | Alert when _N+_ files opened within the 1s window. Opens under `/proc`, `/sys` and `/dev` are excluded from the window (they are kernel interfaces, not data); `/dev/shm` still counts. |
 | `--auto-kill` | off | Send `SIGKILL` to any process that crosses the threshold. |
 | `--filter-ext <EXT>` | all | Only score activity on one extension (e.g. `pdf`). |
 | `--top-files <N>` | `8` | Number of files to show in the top files list. |
@@ -46,7 +46,10 @@ files a second and will flood the panel if left unchecked. Two levers fix it:
 
 1. Leave `--alert-threshold` at its default `50` so ordinary system daemons
    (systemd, dbus, journald, …) never trip it — only real bursts
-   (>50 opens/sec from one PID) alert.
+   (>50 opens/sec from one PID) alert. Opens in `/proc`, `/sys` and `/dev` are
+   not counted at all, because daemons scan those trees constantly; the events
+   are still streamed and included in the total-open counters. `/dev/shm`
+   remains counted, since it is a real tmpfs.
 2. Add the noisy names to `--ignore-comm` (repeatable, matched against the
    kernel `comm`). Ignored processes are still counted and audited; only their
    alert is skipped, and (by default) they are hidden from the process-tree

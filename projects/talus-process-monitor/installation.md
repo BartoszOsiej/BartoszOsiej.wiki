@@ -112,7 +112,7 @@ sudo talus monitor --alert-threshold 100
 |---|---|
 | `--web ADDR` | Dashboard + REST API + WebSocket (Enterprise; HTTPS with an auto-generated self-signed certificate) |
 | `--auto-kill` | Response mode: SIGKILL on verdict (Enterprise) |
-| `--alert-threshold N` | Opens/s per process that fires the verdict (0 disables) |
+| `--alert-threshold N` | Opens/s per process that fires the verdict (0 disables); `/proc`, `/sys` and `/dev` opens are excluded |
 | `--ignore-comm NAME` | Suppress burst alerts for trusted, busy programs (repeatable) |
 | `--memlp` | Enable the built-in MeMLP neural detection engine |
 

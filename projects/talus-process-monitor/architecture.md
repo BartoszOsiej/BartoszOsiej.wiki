@@ -231,6 +231,10 @@ Design decisions:
 - **Per-process isolation** — `Cache2 I/O` hammering the Firefox cache does
   not alert because of what the browser is doing; it alerts on its *own* rate
   crossing the threshold.
+- **Pseudo-filesystems are excluded** — opens under `/proc`, `/sys` and
+  `/dev` are kernel interfaces rather than data access, and daemons such as
+  `systemd-udevd` scan them continuously. They do not enter the window.
+  `/dev/shm` is a real tmpfs and is still counted.
 - **Threshold `0` disables** the heuristic entirely for quiet deployments.
 - **Fixed 1 s window** keeps memory bounded: each tracked PID holds at most a
   handful of `Instant`s, and eviction is amortized O(1).
