@@ -72,9 +72,9 @@ journalctl -fu talus-monitor
 ```
 
 Installation details, checksum verification and uninstall:
-[Installation](projects/talus-process-monitor/installation.md).
+[Installation](installation.md).
 
 ---
 
-[← Talus Process Monitor overview](projects/talus-process-monitor.md)
+[← Talus Process Monitor overview](../talus-process-monitor.md)
 · Wiki: [wiki.hartwell-labs.pl](https://wiki.hartwell-labs.pl/projects/talus-process-monitor/)
