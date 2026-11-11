@@ -1,7 +1,7 @@
 # 📦 Talus — installation & operations
 
 **The wiki is the single source of truth for Talus documentation.** This page
-matches release **v0.8.3** and the current repository layout.
+matches release **v0.8.4** and the current repository layout.
 
 ---
 
@@ -44,8 +44,8 @@ curl -fsSL https://raw.githubusercontent.com/Hartwell-Labs/talus-process-monitor
 Or download the release asset manually:
 
 ```bash
-curl -LO https://github.com/Hartwell-Labs/talus-process-monitor/releases/download/v0.8.3/talus-installer
-curl -LO https://github.com/Hartwell-Labs/talus-process-monitor/releases/download/v0.8.3/checksums-sha256.txt
+curl -LO https://github.com/Hartwell-Labs/talus-process-monitor/releases/download/v0.8.4/talus-installer
+curl -LO https://github.com/Hartwell-Labs/talus-process-monitor/releases/download/v0.8.4/checksums-sha256.txt
 sha256sum -c checksums-sha256.txt
 chmod +x talus-installer
 sudo ./talus-installer
