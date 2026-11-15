@@ -1,6 +1,8 @@
-# 🧪 pqguard — Test Results
+# 🧪 PQGuard — Test Results
 
 > **12/12 tests passing** ✅
+
+Automated results for PQGuard, the post-quantum file encryption CLI.
 
 ## Test suite
 

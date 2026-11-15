@@ -127,7 +127,7 @@ these hooks (audio consumption is a future feature).
 
 ---
 
-# Biomes
+## Biomes
 
 Nine climate-driven biomes. Sea level is `46`. All values are exact from
 `world/biomes.rs`.

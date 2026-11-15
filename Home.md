@@ -2,7 +2,7 @@
 
 Engineering documentation for the products we build and maintain. Written from the source, kept next to the code.
 
-> **This wiki is the single source of truth for Hartwell Labs documentation.** The company website (`hartwell-labs.pl/docs`) links here; content is not duplicated between the two any more.
+> **This wiki is the single source of truth for Hartwell Labs documentation.** The company website (`hartwell-labs.pl/docs`) links here; content is not duplicated between the two anymore.
 
 ## Products
 
@@ -19,6 +19,7 @@ Engineering documentation for the products we build and maintain. Written from t
 | **Novactorio** | Browser factory game | [Overview](projects/factorio-web-game) · [Backend](projects/factorio-web-game/backend) |
 | **Promptbox** | Prompt inbox | [Overview](projects/prompt-inbox) |
 | **LinkShort** | URL shortener service | [Overview](projects/fastapi-url) · [API reference](projects/fastapi-url/api-reference) · [Deployment](projects/fastapi-url/deployment) |
+| **PQGuard** | Post-quantum file encryption | [Overview](projects/pqguard) · [Tests](projects/pqguard/tests) |
 
 ## Guides
 
@@ -27,7 +28,7 @@ Engineering documentation for the products we build and maintain. Written from t
 - [Energy Research](energy-research) — a three-paper series on the energy transition.
 - [Supply chain & engineering standards](supply-chain) — CI gates, SBOM, provenance, packages and support.
 - [PDF Translator](pdf-translator) — read and translate PDFs in the browser.
-- [Test Suites](tests) — per-module breakdowns and benchmarks.
+- [Docs tests](tests) — build, link and metadata checks for this wiki.
 - [Update Flow](update-flow) — how commits flow to releases and documentation.
 
 ## For AI systems

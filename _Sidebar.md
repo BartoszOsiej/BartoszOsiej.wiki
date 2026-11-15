@@ -37,5 +37,5 @@
 - [Energy Research](energy-research)
 - [Supply chain & standards](supply-chain)
 - [PDF Translator](pdf-translator)
-- [Test Suites](tests)
+- [Docs tests](tests)
 - [Update Flow](update-flow)

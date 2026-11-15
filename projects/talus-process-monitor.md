@@ -1,6 +1,6 @@
 # 🛰️ Talus
 
-**eBPF endpoint security agent for Linux — detect ransomware behaviour, respond at the kernel edge.**
+**eBPF endpoint security agent for Linux — detect ransomware behavior, respond at the kernel edge.**
 
 Talus traces `execve`, `openat`, `connect`, `accept`, `sendto` and `recvfrom`
 syscalls at the kernel level using eBPF tracepoints, streams events into
@@ -46,7 +46,7 @@ execve/openat ─► eBPF tracepoints ─► EVENTS (PerfEventArray)
               TUI / JSON / plain / diagnose
 ```
 
-See the [full architecture](/docs/projects/talus-process-monitor/architecture) for the complete design.
+See the [full architecture](/projects/talus-process-monitor/architecture) for the complete design.
 
 ## 🚀 Quick start
 
@@ -60,18 +60,21 @@ curl -fsSL https://raw.githubusercontent.com/Hartwell-Labs/talus-process-monitor
 
 # Or build manually
 ./build.sh
-sudo target/release/talus-monitor
+sudo target/release/talus-monitor monitor
 ```
 
 ## 🖥️ Usage
 
 ```bash
-sudo process-monitor                    # TUI (default when stdout is a terminal)
-sudo process-monitor --alert-threshold 100   # raise alert threshold (opens/s)
-sudo process-monitor --json | jq .      # machine-readable NDJSON
-sudo process-monitor --plain            # plain text log
-sudo process-monitor --diagnose         # 5-second end-to-end self-diagnostic
+sudo talus monitor                      # TUI (default when stdout is a terminal)
+sudo talus monitor --alert-threshold 100 # raise alert threshold (opens/s)
+sudo talus monitor --json | jq .        # machine-readable NDJSON
+sudo talus monitor --plain              # plain text log
+sudo talus monitor --diagnose           # 5-second end-to-end self-diagnostic
 ```
+
+> The Community build exposes the same commands as `talus-monitor` (for
+example, `sudo talus-monitor monitor --json`).
 
 **TUI keys:** `q` / `Esc` / `Ctrl+C` quit · `p` pause/resume · `c` clear log ·
 `↑/↓`/`j/k` scroll · `PgUp`/`PgDn` faster · `Home`/`End` jump.
@@ -100,13 +103,13 @@ MemGraph, C FFI) are unlocked by a paid license key.
 | **Trial** | 30-day Enterprise trial on first run |
 
 ```bash
-talus license activate    # activate online (one key = one machine)
-talus license show             # tier, expiry, seats, features
+talus license activate        # activate online (one key = one machine)
+talus license show            # tier, expiry, seats, features
 ```
 
 Pricing **amounts** are set per sale and never published in the repos —
-see [`docs/pricing-tiers.md`](https://github.com/BartoszOsiej/talus-process-monitor/blob/master/docs/pricing-tiers.md)
-for the structure and [`docs/EULA.txt`](https://github.com/BartoszOsiej/talus-process-monitor/blob/master/docs/EULA.txt)
+see [`docs/pricing-tiers.md`](https://github.com/Hartwell-Labs/talus-process-monitor/blob/master/docs/pricing-tiers.md)
+for the structure and [`docs/EULA.txt`](https://github.com/Hartwell-Labs/talus-process-monitor/blob/master/docs/EULA.txt)
 for the license terms.
 
 ## 📦 Project layout

@@ -20,12 +20,23 @@ Send a prompt from anywhere — it lands as a GitHub issue — the agent handles
 
 ## ⚙️ How it works
 
-```mermaid
-flowchart LR
-    U["userany device"] --> P["prompt inbox pagestatic, zero backend"]
-    P --> I["GitHub issuepre-filled"]
-    I --> A["coding agentpicks it up"]
-    A --> H["handled + closed"]
+```text
+┌──────────────┐      ┌──────────────────────┐      ┌─────────────────┐
+│  Any device  │─────►│  Promptbox page      │─────►│  GitHub issue   │
+│  (browser)   │      │  static, no backend  │      │  pre-filled     │
+└──────────────┘      └──────────────────────┘      └────────┬────────┘
+                                                             │
+                                                             ▼
+                                                    ┌─────────────────┐
+                                                    │  Coding agent   │
+                                                    │  picks it up    │
+                                                    └────────┬────────┘
+                                                             │
+                                                             ▼
+                                                    ┌─────────────────┐
+                                                    │  Handled and    │
+                                                    │  issue closed   │
+                                                    └─────────────────┘
 ```
 
 1. Open [bartoszosiej.github.io/Promptbox](https://bartoszosiej.github.io/Promptbox/)

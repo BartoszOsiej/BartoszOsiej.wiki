@@ -1,4 +1,4 @@
-# 🟠 pqbit — Post-Quantum Bitcoin
+# 🟠 PQBit — Post-Quantum Bitcoin
 
 > **Bitcoin as it would be designed in 2026, with fifteen years of hindsight.**
 > Quantum-resistant from genesis. Lightweight by construction. Fair-launch by constitution.

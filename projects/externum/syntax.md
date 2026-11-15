@@ -50,7 +50,7 @@ if (n := len(items)) > 10:   # walrus operator
 |---|---|
 | Arithmetic | `+ - * / % // **` |
 | Comparisons | `== != < > <= >=` plus `is`, `in` |
-| Logical | `and or not` (`&& ||` also work) |
+| Logical | `and or not` (also `&& \|\|`) |
 | Bitwise | `& \| ^ ~ << >>` |
 | Assignment | `= += -= *= /= //= **= &= \|= ^= <<= >>=` |
 | Other | ternary `a if cond else b`, walrus `:=`, pipeline operator |

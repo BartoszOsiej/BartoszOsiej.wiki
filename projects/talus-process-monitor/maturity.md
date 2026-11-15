@@ -112,7 +112,7 @@ Level 20  ▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓ Ent
 
 | Area | Implementation |
 |---|---|
-| **Test count** | 13 → **78 tests** (+65 new, 500% increase) |
+| **Test count** | 13 → 78 tests at this level; the current suite has 95 |
 | **Edge cases** | `extract_extension` 8 boundary cases, `cstr_to_string` 5 variants |
 | **Entropy tests** | Uniform string (=0), high entropy (>0.5), single char |
 | **Monitor invariants** | Window eviction, threshold=0 disable, auto-kill action, orphan PID |
@@ -134,7 +134,7 @@ Level 20  ▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓ Ent
 |---|---|
 | **Signed license keys** | Ed25519 (`payload.signature`); public key embedded in the binary, private key held **outside the repository** at `~/.secrets/talus/license-keys/` |
 | **Key hygiene** | Leaked keypair (was committed to git history) rotated 2026-09-17; `talus-keygen` enforces repo-external key storage with 0700/0600 permissions; `.gitignore` blocks all secret patterns |
-| **Activation server** | Cloudflare Worker + D1, free tier — server-side signature verification, expiry, revocation, seat limits, rate limiting (see `license-server/`) |
+| **Activation server** | Cloudflare Worker + Turso, free tier (D1 snapshot retained) — server-side signature verification, expiry, revocation, seat limits, rate limiting (see `license-server/`) |
 | **Seat enforcement** | Authoritative in D1 (`max_seats`); idempotent re-activation; token-gated deactivation |
 | **Client hardening** | License cache re-verified against the signed key on every load (fail-closed); SHA-256 trial integrity tag; downgrade protection |
 | **Ops tooling** | `scripts/issue-license.sh`, `revoke-license.sh`, `list-activations.sh`, `health-check.sh`; admin API behind a Workers secret |
@@ -363,13 +363,13 @@ Level 20  ▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓ Ent
 | Build Provenance | 2 | ✅ Complete | 2026-08-28 |
 | Security Hardening | 3 | ✅ Complete | 2026-08-28 |
 | Quality Gates | 4 | ✅ Complete | 2026-08-28 |
-| Enterprise Licensing | 5 | ✅ Complete | 2026-08-30 |
-| Observability | 6 | 🔜 Next | — |
+| Enterprise Licensing | 4.5 | ✅ Complete | 2026-09-17 |
+| Observability | 5 | 🔜 Next | — |
 | Enterprise Grade | 20 | ⬜ Target | — |
 
-**Current level: 5 / 20** — 25% towards enterprise readiness
+**Current level: 4.5 / 20** — 22.5% towards enterprise readiness
 
 ---
 
 *This document is maintained as part of Talus's enterprise maturity program.*
-*Updated: 2026-08-30*
+*Updated: 2026-09-17*

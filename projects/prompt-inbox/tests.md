@@ -2,6 +2,8 @@
 
 > **All tests passing** ✅
 
+Manual checklist for Promptbox, the static prompt inbox.
+
 ## Test coverage
 
 | Area | Status |

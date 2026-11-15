@@ -43,7 +43,7 @@ the eight applications, and the complete shell command reference.
 ## Shell — complete command reference
 
 The AURORA shell (`aurora-sh`) ships **37 commands**. Type `help` in the
-terminal for the same list, or `man &lt;command&gt;` for the manual entry.
+terminal for the same list, or `man <command>` for the manual entry.
 
 ### Files & directories
 
@@ -51,25 +51,25 @@ terminal for the same list, or `man &lt;command&gt;` for the manual entry.
 |---|---|---|
 | `ls` | `ls [path]` | List directory contents (directories in cyan) |
 | `ll` | `ll [path]` | Long listing with type and human-readable sizes |
-| `cd` | `cd &lt;path&gt;` | Change directory (default: home) |
+| `cd` | `cd <path>` | Change directory (default: home) |
 | `pwd` | `pwd` | Print the working directory |
 | `tree` | `tree [path] [depth]` | Recursive directory tree |
-| `mkdir` | `mkdir [-p] &lt;dir&gt;` | Create a directory (`-p` creates parents) |
-| `rm` | `rm [-r] &lt;path&gt;` | Remove a file (`-r` for directories) |
-| `cp` | `cp &lt;src&gt; &lt;dst&gt;` | Copy file or directory (recursive) |
-| `mv` | `mv &lt;src&gt; &lt;dst&gt;` | Move or rename |
+| `mkdir` | `mkdir [-p] <dir>` | Create a directory (`-p` creates parents) |
+| `rm` | `rm [-r] <path>` | Remove a file (`-r` for directories) |
+| `cp` | `cp <src> <dst>` | Copy file or directory (recursive) |
+| `mv` | `mv <src> <dst>` | Move or rename |
 
 ### Reading & writing
 
 | Command | Usage | Description |
 |---|---|---|
-| `cat` | `cat &lt;file&gt;...` | Concatenate files to stdout |
-| `echo` | `echo &lt;text&gt;` | Print text (supports `"quoted"` arguments) |
-| `touch` | `touch &lt;file&gt;` | Create an empty file |
-| `head` | `head [-n N] &lt;file&gt;` | First N lines (default 10) |
-| `tail` | `tail [-n N] &lt;file&gt;` | Last N lines (default 10) |
-| `wc` | `wc &lt;file&gt;` | Count lines, words and characters |
-| `grep` | `grep &lt;pattern&gt; &lt;file&gt;` | Search a file for a pattern |
+| `cat` | `cat <file>...` | Concatenate files to stdout |
+| `echo` | `echo <text>` | Print text (supports `"quoted"` arguments) |
+| `touch` | `touch <file>` | Create an empty file |
+| `head` | `head [-n N] <file>` | First N lines (default 10) |
+| `tail` | `tail [-n N] <file>` | Last N lines (default 10) |
+| `wc` | `wc <file>` | Count lines, words and characters |
+| `grep` | `grep <pattern> <file>` | Search a file for a pattern |
 
 ### Redirection
 
@@ -90,7 +90,7 @@ terminal for the same list, or `man &lt;command&gt;` for the manual entry.
 | `uptime` | `uptime` | Time since boot |
 | `neofetch` | `neofetch` | System banner with logo |
 | `df` | `df` | Filesystem usage across the virtual disk |
-| `du` | `du &lt;path&gt;` | Disk usage of a path |
+| `du` | `du <path>` | Disk usage of a path |
 | `version` | `version` | OS, kernel, shell and window-manager versions |
 
 ### Processes & apps
@@ -98,8 +98,8 @@ terminal for the same list, or `man &lt;command&gt;` for the manual entry.
 | Command | Usage | Description |
 |---|---|---|
 | `ps` | `ps` | Table of running processes (PID, CPU, memory) |
-| `kill` | `kill &lt;pid&gt;` | Terminate a process by PID |
-| `open` | `open &lt;app&gt; [args]` | Launch an application (e.g. `open editor file.txt`) |
+| `kill` | `kill <pid>` | Terminate a process by PID |
+| `open` | `open <app> [args]` | Launch an application (e.g. `open editor file.txt`) |
 | `apps` | `apps` | List installed applications with categories |
 
 ### Shell conveniences
@@ -107,11 +107,11 @@ terminal for the same list, or `man &lt;command&gt;` for the manual entry.
 | Command | Usage | Description |
 |---|---|---|
 | `help` | `help [command]` | List commands or show help for one |
-| `man` | `man &lt;command&gt;` | Manual entry for a command |
+| `man` | `man <command>` | Manual entry for a command |
 | `history` | `history` | Show command history |
 | `clear` | `clear` | Clear the screen |
 | `exit` | `exit` | Close the terminal |
-| `sudo` | `sudo &lt;command&gt;` | Execute as root — you already are root |
+| `sudo` | `sudo <command>` | Execute as root — you already are root |
 | `shutdown` | `shutdown` | Reboot Aurora |
 | `fortune` | `fortune` | Random quote |
 
@@ -137,4 +137,4 @@ terminal for the same list, or `man &lt;command&gt;` for the manual entry.
 
 ---
 
-*Back to [Overview](/docs/projects/aurora-os/) · [Architecture](./architecture.md)*
+*Back to [Overview](/projects/aurora-os/) · [Architecture](./architecture.md)*

@@ -1,20 +1,38 @@
 # Tests — Talus
 
-Full automated test results for **Talus**, collected during the QA sweep
-on 2026-09-17 (Linux, Rust 1.97, Node 22, Python 3). Scroll down — the
-counters count up, the bars fill in and every row animates as it enters the
-viewport. Use **▶ Replay animation** to run it again.
+Latest run: **2026-09-17** (Linux, Rust 1.97). **95/95 unit tests pass**,
+Clippy is clean with `-D warnings`, and `cargo fmt --check` passes.
 
-The suite covers the monitor core, the Ed25519 licensing module, the MeMLP
-detection engine, the tamper-evident audit log and the sandbox. On top of
-the unit tests, the licensing flow is verified end-to-end against the
-production activation server — 18/18 HTTP scenarios (activation,
-idempotent re-activation, seat limits, expiry, revocation, rate limiting,
-binary E2E with the real `talus` binary); see
+## Unit tests
+
+| Area | Tests | Result |
+|---|---|---|
+| Monitor core | 36 | ✅ |
+| Licensing | 30 | ✅ |
+| MeMLP detection | 17 | ✅ |
+| Audit log | 6 | ✅ |
+| Sandbox | 6 | ✅ |
+| **Total** | **95** | ✅ 0 failed |
+
+## Licensing end-to-end
+
+The licensing flow is verified against the production activation server:
+**18/18 HTTP scenarios** — activation, idempotent re-activation, seat limits,
+expiry, revocation, rate limiting and a binary E2E run with the real `talus`
+binary. See
 [TEST_REPORT_SECURE_LICENSING.md](https://github.com/Hartwell-Labs/talus-process-monitor/blob/master/docs/TEST_REPORT_SECURE_LICENSING.md).
+
+## Notes
+
+`process-monitor-ebpf` targets `bpfel-unknown-none` and cannot be built or
+tested on the host toolchain; `build.sh` handles that crate explicitly. The
+userspace crate contains 52 reviewed `unsafe` blocks in the eBPF
+syscall/interop layer.
 
 ## Reproduce
 
 ```bash
 cargo test
+cargo clippy --all-targets -- -D warnings
+cargo fmt --check
 ```

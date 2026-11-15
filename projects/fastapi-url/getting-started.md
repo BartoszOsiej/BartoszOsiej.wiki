@@ -6,7 +6,7 @@ Run LinkShort locally in a few minutes. You need Python 3.12+ and Node.js 18+.
 
 ```bash
 git clone https://github.com/BartoszOsiej/Shortlink.git
-cd FastAPI-url
+cd Shortlink
 
 python3 -m venv venv
 source venv/bin/activate
@@ -35,7 +35,7 @@ uvicorn app.main:app --host 0.0.0.0 --port 8000 --reload
 
 Open:
 
-- **App + Swagger UI:** [localhost:8000](https://localhost:8000)
+- **App + Swagger UI:** [localhost:8000](http://localhost:8000)
 - **Interactive API docs:** [localhost:8000/docs](https://localhost:8000/docs)
 
 The SQLite database is created automatically on startup
@@ -107,7 +107,7 @@ backend/static/        # compiled React SPA
 ## How authentication works
 
 1. `POST /auth/register` hashes the password and issues a signed JWT.
-2. Every protected route reads `Authorization: Bearer &lt;jwt&gt;`.
+2. Every protected route reads `Authorization: Bearer <jwt>`.
 3. `get_current_user` (in `app/auth.py`) verifies the token and resolves the
    user for the request.
 

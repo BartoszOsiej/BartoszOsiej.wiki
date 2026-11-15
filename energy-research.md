@@ -27,6 +27,7 @@ Technical Review and Feasibility Analysis**
 | **License** | CC-BY-4.0 |
 | **Keywords** | betavoltaics · nuclear battery · Ni-63 · tritium · diamond semiconductors · mobile power |
 | **Language** | English |
+
 ### 📋 Abstract
 
 > We review the physics, materials, and economics of betavoltaic nuclear
@@ -64,6 +65,7 @@ Solution for Multi-Day Energy Storage**
 | **License** | CC-BY-4.0 |
 | **Keywords** | iron–air battery · long-duration storage · grid storage · LCOS · Form Energy · dunkelflaute |
 | **Language** | English |
+
 ### 📋 Abstract
 
 > Iron–air batteries convert iron to rust and back — an electrochemistry
@@ -104,6 +106,7 @@ Source of Clean Baseload Power**
 | **License** | CC-BY-4.0 |
 | **Keywords** | superhot rock · supercritical geothermal · EGS · gyrotron drilling · firm power · baseload · LCOE |
 | **Language** | English |
+
 ### 📋 Abstract
 
 > Wind and solar solved the cost problem; iron–air storage is solving

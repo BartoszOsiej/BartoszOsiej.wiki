@@ -44,7 +44,7 @@ An in-depth look at every subsystem of the ~4,500-line Aurora codebase
 | `src/sound/SoundSystem.ts` | 110 | Procedural WebAudio — oscillators + gain envelopes |
 | `src/core/EventBus.ts` | 102 | Typed pub/sub backbone with history and error isolation |
 | `src/apps/PaintApp.ts` | 102 | Canvas drawing with palette, brush size, eraser, PNG export |
-| `src/core/AppRegistry.ts` | 84 | Declarative app catalogue + launcher |
+| `src/core/AppRegistry.ts` | 84 | Declarative app catalog + launcher |
 | `src/core/ProcessManager.ts` | 84 | PID allocation, process table, fake telemetry walk |
 | `src/apps/AboutApp.ts` | 82 | System info window with live uptime |
 | `src/apps/CalculatorApp.ts` | 81 | Expression evaluator with sanitized input |
@@ -129,7 +129,7 @@ buzz, unlock notification. The Settings app can disable it entirely.
 
 - Settings live in `localStorage` (`aurora.settings.v1`).
 - Themes map to CSS custom properties (`--acc`, `--acc2`, `--bg`) applied on
-  `&lt;html&gt;data-theme>`; the light theme flips text/border tokens.
+  `<html>data-theme>`; the light theme flips text/border tokens.
 - Five wallpapers are pure CSS — the default "Aurora" animates two blurred
   gradient blobs with a 18s/22s drift loop (respects `prefers-reduced-motion`).
 
@@ -143,4 +143,4 @@ wc, unknown-command handling).
 
 ---
 
-*Next: [User guide — commands, shortcuts, apps](./user-guide.md) · [Overview](/docs/projects/aurora-os/)*
+*Next: [User guide — commands, shortcuts, apps](./user-guide.md) · [Overview](/projects/aurora-os/)*

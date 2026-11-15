@@ -80,6 +80,5 @@ The site also emits machine-readable artifacts on every build:
 ## GitHub account note
 
 - `BartoszOsiej` is the personal account; new security products live under
-  the `Hartwell-Labs` organisation.
-- `ghost0development` is the older account from which `FastAPI-url` was
-  forked.
+  the `Hartwell-Labs` organization.
+- `ghost0development` is the older account from which LinkShort was forked.

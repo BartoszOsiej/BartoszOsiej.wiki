@@ -1,4 +1,4 @@
-# Architecture
+# NV2 Engine — Architecture
 
 NV2 Engine is a layered Rust application: a `winit` event-driven shell, a
 `wgpu` renderer, a procedural world simulation, and a GUI stack — plus

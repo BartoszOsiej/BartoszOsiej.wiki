@@ -1,10 +1,10 @@
 # LinkShort
 
-<a class="tests-cta" href="./tests">🧪 View animated test results — 15/15 →</a>
+<a class="tests-cta" href="./tests">🧪 View test results — 15/15 →</a>
 
 > **A production-ready URL shortener — FastAPI backend, JWT auth, click tracking, React 19 SPA, SQLite.**
 
-LinkShort (repository: `FastAPI-url`) is a complete URL-shortening service
+LinkShort (repository: `Shortlink`) is a complete URL-shortening service
 with a Python/FastAPI API, JWT-based authentication, per-user link
 management, click statistics, and a served single-page application frontend.
 
@@ -57,7 +57,7 @@ React 19 SPA (static files served by FastAPI) · pytest
 ## Repository layout
 
 ```
-FastAPI-url/
+Shortlink/
 ├── app/
 │   ├── main.py            # FastAPI app, CORS, SPA serving
 │   ├── auth.py            # JWT creation/verification, password hashing
@@ -87,6 +87,6 @@ are checked and retried against the database.
 
 ## Related pages
 
-- [Getting Started](/docs/projects/fastapi-url/getting-started) — local setup and first run
-- [API Reference](/docs/projects/fastapi-url/api-reference) — every endpoint with requests/responses
-- [Deployment](/docs/projects/fastapi-url/deployment) — Docker, environments, production notes
+- [Getting Started](/projects/fastapi-url/getting-started) — local setup and first run
+- [API Reference](/projects/fastapi-url/api-reference) — every endpoint with requests/responses
+- [Deployment](/projects/fastapi-url/deployment) — Docker, environments, production notes

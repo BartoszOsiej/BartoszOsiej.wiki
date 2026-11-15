@@ -26,7 +26,7 @@ Create an account and receive a JWT.
 
 | Status | Body |
 |---|---|
-| 200 | `{ "access_token": "&lt;jwt&gt;", "token_type": "bearer" }` |
+| 200 | `{ "access_token": "<jwt>", "token_type": "bearer" }` |
 | 400 | `{ "detail": "Email already registered" }` |
 
 ### `POST /auth/login`
@@ -43,7 +43,7 @@ Authenticate and receive a JWT.
 
 | Status | Body |
 |---|---|
-| 200 | `{ "access_token": "&lt;jwt&gt;", "token_type": "bearer" }` |
+| 200 | `{ "access_token": "<jwt>", "token_type": "bearer" }` |
 | 401 | `{ "detail": "Incorrect email or password" }` |
 
 ### `GET /auth/me`

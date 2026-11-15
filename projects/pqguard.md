@@ -1,6 +1,6 @@
-# 🔒 pqguard
+# 🔒 PQGuard
 
-<a class="tests-cta" href="./tests">🧪 View test results →</a>
+<a class="tests-cta" href="./tests">🧪 View test results — 12/12 →</a>
 
 **Post-quantum file encryption CLI** — ML-KEM-768 (FIPS 203) + AES-256-GCM.
 

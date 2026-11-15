@@ -2,47 +2,50 @@
 
 Automated test sweep across every project in the registry — whole-project
 suites, per-module breakdowns, performance benchmarks and
-security/static-analysis checks. Run on 2026-08-13 (Linux, Rust 1.97, Node
-22, Python 3).
+security/static-analysis checks. Latest runs: NV2 2026-08-14, Talus
+2026-09-17, Externum 2026-11-12; the remaining suites are from the
+2026-08-13 sweep (Linux, Rust 1.97, Node 22, Python 3).
 
 Legend: ✅ pass · ⚠️ partial (see notes) · ❌ fail
 
 ## Overview
 
-| # | Project | Suite | Total | Passed | Failed | Ignored | Status | Animated page |
-|---|---------|-------|-------|--------|--------|---------|--------|---------------|
-| 1 | [NV2 Engine](#nv2-engine-nv2_engine) | `cargo test` | 99 | 98 | 0 | 1 (release bench) | ✅ | [tests](/docs/projects/nv2-engine/tests/) |
-| 2 | [CyberForge](#cybersec-toolkit-cybersec-tools) | `cargo test --workspace` | 29 | 29 | 0 | 0 | ✅ | [tests](/docs/projects/cybersec-tools/tests/) |
-| 3 | [Talus](#talus-process-monitor-talus-process-monitor) | `cargo test` | 95 | 95 | 0 | 0 | ✅ | [tests](/docs/projects/talus-process-monitor/tests/) |
-| 4 | [Externum](#externum-externum) | `unittest discover` | 452 | 452 | 0 | 0 | ✅ | [tests](/docs/projects/externum/tests/) |
-| 5 | [Aurora](#aurora-os-aurora-os) | `npm test` + `tsc` | 56 | 56 | 0 | 0 | ✅ | [tests](/docs/projects/aurora-os/tests/) |
-| 6 | [Novactorio](#novactorio--factorio-web-game-factorio-web-game) | typecheck + build + lint | — | — | — | — | ✅ | [tests](/docs/projects/factorio-web-game/tests/) |
-| 7 | [LinkShort](#linkshort--fastapi-url-shortener-fastapi-url) | `pytest tests/` | 15 | 15 | 0 | 0 | ✅ | [tests](/docs/projects/fastapi-url/tests/) |
-| 8 | [Meshcore](#n2-mesh-n2-mesh) | `npm test` | 22 | 22 | 0 | 0 | ✅ | [tests](/docs/projects/n2-mesh/tests/) |
-| 9 | [Docs — this site](#docs--this-site) | `npm run build` | — | — | — | — | ✅ | [tests](/docs/tests/) |
+| # | Project | Suite | Total | Passed | Failed | Ignored | Status | Tests page |
+|---|---------|-------|-------|--------|--------|---------|--------|------------|
+| 1 | [NV2 Engine](#nv2-engine-nv2_engine) | `cargo test` | 116 | 115 | 0 | 1 (release bench) | ✅ | [tests](/projects/nv2-engine/tests/) |
+| 2 | [CyberForge](#cyberforge-cybersec-tools) | `cargo test --workspace` | 29 | 29 | 0 | 0 | ✅ | [tests](/projects/cybersec-tools/tests/) |
+| 3 | [Talus](#talus-talus-process-monitor) | `cargo test` | 95 | 95 | 0 | 0 | ✅ | [tests](/projects/talus-process-monitor/tests/) |
+| 4 | [Externum](#externum-externum) | `unittest discover` | 452 | 452 | 0 | 0 | ✅ | [tests](/projects/externum/tests/) |
+| 5 | [Aurora](#aurora) | `npm test` + `tsc` | 56 | 56 | 0 | 0 | ✅ | [tests](/projects/aurora-os/tests/) |
+| 6 | [Novactorio](#novactorio-factorio-web-game-factorio-web-game) | typecheck + build + lint | — | — | — | — | ✅ | [tests](/projects/factorio-web-game/tests/) |
+| 7 | [LinkShort](#linkshort-fastapi-url-shortener-shortlink) | `pytest tests/` | 15 | 15 | 0 | 0 | ✅ | [tests](/projects/fastapi-url/tests/) |
+| 8 | [Meshcore](#meshcore-n2-mesh) | `npm test` | 22 | 22 | 0 | 0 | ✅ | [tests](/projects/n2-mesh/tests/) |
+| 9 | [TrustNode](#trustnode) | `cargo test --workspace` | 110 | 110 | 0 | 0 | ✅ | [tests](/projects/solana-validator/tests/) |
+| 10 | [PQGuard](#pqguard-quantum-shield) | `cargo test --workspace` | 12 | 12 | 0 | 0 | ✅ | [tests](/projects/pqguard/tests/) |
+| 11 | [Promptbox](#promptbox) | manual checklist | — | — | — | — | ✅ | [tests](/projects/prompt-inbox/tests/) |
+| 12 | [Docs — this wiki](#docs-this-wiki) | `node build.js` | — | — | — | — | ✅ | [tests](/tests/) |
 
-**Σ 768 automated tests · 767 passed · 0 failed** (+ build/lint/typecheck
-gates on the web projects).
+**Σ 907 automated tests · 906 passed · 0 failed** (+ build/lint/typecheck
+gates and the Promptbox manual checklist).
 
-> 🧪 Every project also has a dedicated **animated tests page** (EN:
-> `/projects/<project>/tests`, PL: `/pl/projects/<project>/testy`) with
-> count-up counters, progress bars and staggered row animations — linked
-> from the table above and from each project's index page.
+> 🧪 Every project has a dedicated tests page with the full breakdown and
+> reproduction steps, linked from the table above and from each project's
+> overview page.
 
 ---
 
 ## NV2 Engine (`NV2_ENGINE`)
 
-**99 tests** (98 passed, 1 ignored = release benchmark) · [animated page](/docs/projects/nv2-engine/tests/) · full report:
+**116 tests** (115 passed, 1 ignored = release benchmark) · [tests page](/projects/nv2-engine/tests/) · full report:
 [`TEST_REPORT.md`](https://github.com/BartoszOsiej/NV2_ENGINE/blob/main/TEST_REPORT.md)
 
 | Suite | Tests | Result |
 |---|---|---|
-| Whole project | 99 (98 + 1 ignored) | ✅ 98 passed, 0 failed |
+| Whole project | 116 (115 + 1 ignored) | ✅ 115 passed, 0 failed |
 | AI / ML modules (ai_generator, memplp, online_trainer, vegetation, biomes) | 34 | ✅ |
 | World & terrain (block, world) | 13 | ✅ |
-| Gameplay (interaction, crafting, inventory) | 38 | ✅ |
-| Renderer (camera, mesh, texture_registry) | 6 | ✅ |
+| Gameplay (interaction, crafting, inventory, gameplay) | 54 | ✅ |
+| Renderer (camera, mesh, texture_registry, texture_atlas) | 7 | ✅ |
 | Shell / misc (commands, assets) | 7 | ✅ |
 
 | Module | Tests | Result |
@@ -51,6 +54,7 @@ gates on the web projects).
 | `world::memplp` (MeMLP core — train/forward, NaN hardening, migration, JSON roundtrip) | 10 | ✅ |
 | `interaction` (block break/place incl. AI feedback) | 19 | ✅ |
 | `inventory` | 13 | ✅ |
+| `gameplay` (day/night, survival stats, enemies, tool wear, achievements) | 16 | ✅ |
 | `world::block` (block registry) | 7 | ✅ |
 | `commands` (locate/tp + `/ai_export`, `/ai_import`, `/ai_dataset`, `/ai_stats`) | 6 | ✅ |
 | `world` (world manager, spawn, raycast, saves) | 6 | ✅ |
@@ -61,6 +65,7 @@ gates on the web projects).
 | `renderer::mesh` (chunk meshing + water) | 2 | ✅ |
 | `world::biomes` | 1 | ✅ |
 | `renderer::texture_registry` | 1 | ✅ |
+| `renderer::texture_atlas` (fully procedural atlas) | 1 | ✅ |
 | `assets` | 1 | ✅ |
 
 | Check | Result |
@@ -71,9 +76,9 @@ gates on the web projects).
 
 **Bug found & fixed during this sweep — NaN checkpoint corruption:**
 background training could explode weights into NaN (unbounded gradient
-updates), and serde_json serialises NaN as JSON `null`, which made the whole
-checkpoint unloadable. Fixed with three layers of defence: gradient clipping
-+ bounded updates in `Mlp::train`, NaN/Inf sanitisation on save, and
+updates), and serde_json serializes NaN as JSON `null`, which made the whole
+checkpoint unloadable. Fixed with three layers of defense: gradient clipping
++ bounded updates in `Mlp::train`, NaN/Inf sanitization on save, and
 tolerant loading (`null` weights read back as `0.0`). 4 new regression
 tests added — see `Src/world/memplp.rs` and `Src/world/ai_generator.rs`.
 
@@ -89,7 +94,7 @@ Reproduce: `cd Core && cargo test && cargo test --release qa_benchmark_report --
 
 ## CyberForge (`cybersec-tools`)
 
-**29 tests** across the 4 crates — all passing. [Animated page](/docs/projects/cybersec-tools/tests/)
+**29 tests** across the 4 crates — all passing. [Tests page](/projects/cybersec-tools/tests/)
 
 | Crate | Tests | Coverage | Result |
 |---|---|---|---|
@@ -108,7 +113,7 @@ Reproduce: `cargo test --workspace`
 ## Talus (`talus-process-monitor`)
 
 **95 tests** (userspace `process-monitor` crate; last sweep 2026-09-17).
-[Animated page](/docs/projects/talus-process-monitor/tests/)
+[Tests page](/projects/talus-process-monitor/tests/)
 
 | Check | Result |
 |---|---|
@@ -128,7 +133,7 @@ Reproduce: `cargo test`
 ## Externum (`externum`)
 
 **452 tests** — pure Python, no dependencies; v4.4.0 "Titan" suite verified
-2026-11-12. [Animated page](/docs/projects/externum/tests/)
+2026-11-12. [Tests page](/projects/externum/tests/)
 
 | Test module | Area | Tests | Result |
 |---|---|---|---|
@@ -149,10 +154,10 @@ Reproduce: `python3 -m unittest discover -s tests`
 
 ---
 
-## Aurora (`AURORA-OS`)
+## Aurora
 
-**56/56 core assertions** (31 test cases: EventBus, FileSystem, shell
-interpreter) · TypeScript typecheck clean. [Animated page](/docs/projects/aurora-os/tests/)
+**56/56 core assertions** (EventBus, FileSystem, shell interpreter, state)
+· TypeScript typecheck clean. [Tests page](/projects/aurora-os/tests/)
 
 | Area | Tests | Result |
 |---|---|---|
@@ -164,7 +169,7 @@ interpreter) · TypeScript typecheck clean. [Animated page](/docs/projects/auror
 ## Novactorio — Factorio Web Game (`Factorio-web-game`)
 
 No unit-test harness; the quality gates are typecheck, build and lint.
-[Animated page](/docs/projects/factorio-web-game/tests/)
+[Tests page](/projects/factorio-web-game/tests/)
 
 | Gate | Result |
 |---|---|
@@ -186,10 +191,10 @@ Reproduce: `npm run typecheck && npm run build && npm run lint`
 
 ---
 
-## LinkShort — FastAPI URL shortener (`FastAPI-url`)
+## LinkShort — FastAPI URL shortener (`Shortlink`)
 
 **15/15 API tests pass** — `tests/test_api.py` (Python 3.9 venv).
-[Animated page](/docs/projects/fastapi-url/tests/)
+[Tests page](/projects/fastapi-url/tests/)
 
 | Test | Endpoint(s) | Asserts | Result |
 |---|---|---|---|
@@ -209,7 +214,7 @@ Reproduce: `npm run typecheck && npm run build && npm run lint`
 | `test_redirect_unknown_code_404` | `GET /urls/r/zzzzzz` | 404 | ✅ |
 | `test_inactive_link_still_resolves` | `GET /urls/r/{code}` | 302 + location header | ✅ |
 
-All 11 Python modules compile clean. Ran on **Python 3.9** (the QA
+All 11 Python modules compile clean. Run on **Python 3.9** (the QA
 environment's default 3.14 has no prebuilt wheels for the 2024-pinned
 `pydantic-core`/`bcrypt`; the Docker image uses 3.12, where the pins
 install cleanly).
@@ -220,35 +225,64 @@ Reproduce: `python3.9 -m venv venv && venv/bin/pip install -r requirements.txt &
 
 ## Meshcore (`n2-mesh`)
 
-**22/22 unit tests pass** (`npm test`, `node:test` on `core.js`) — pure
-[Animated page](/docs/projects/n2-mesh/tests/) · 
-logic extracted into `core.js` (no browser, no network, no deps).
+**22/22 unit tests pass** (`npm test`, `node:test` on `core.js`) — pure logic
+extracted into `core.js` (no browser, no network, no dependencies).
+[Tests page](/projects/n2-mesh/tests/)
 
 | Group | Tests | Coverage | Result |
 |---|---|---|---|
 | Bytes | 2 | utf8 round-trips, plain arrays | ✅ |
-| Ids & dedup | 5 | `newMid` uniqueness; `isNewMid` first-sight/expiry/cap; empty ids | ✅ |
-| Room parsing | 3 | hash normalisation, 48-char cap, `lobby` fallback, leading-slash stripping | ✅ |
+| IDs & dedup | 5 | `newMid` uniqueness; `isNewMid` first-sight/expiry/cap; empty IDs | ✅ |
+| Room parsing | 3 | hash normalization, 48-char cap, `lobby` fallback, leading-slash stripping | ✅ |
 | Nick colors | 1 | stable, deterministic | ✅ |
-| MQTT packets | 11 | single/multi-byte remaining length, empty body, PINGREQ, PUBLISH round-trips, QoS>0 packet id, CONNECT header, SUB/UNSUB structure | ✅ |
+| MQTT packets | 11 | single/multi-byte remaining length, empty body, PINGREQ, PUBLISH round-trips, QoS>0 packet ID, CONNECT header, SUB/UNSUB structure | ✅ |
 
 The tests caught a real bug: `mqttParsePublish` checked the **DUP flag**
-(`0x08`) instead of the **QoS level** (`0x06`) when skipping packet ids,
+(`0x08`) instead of the **QoS level** (`0x06`) when skipping packet IDs,
 misparsing QoS-1 PUBLISH payloads — fixed.
 
 Reproduce: `npm test && npm run check`
 
 ---
 
-## Docs — this site
+## TrustNode
 
-[Animated page](/docs/tests/)
+**110/110 tests pass** across eight crates: PoH clock (17), accounts (15),
+transaction processor (12), consensus (17), Turbine (16), gossip (10), RPC
+(6) and program executor (17). [Tests page](/projects/solana-validator/tests/)
+
+Reproduce: `cargo test --workspace`
+
+---
+
+## PQGuard (`quantum-shield`)
+
+**12/12 tests pass** — keygen and key formats, encrypt/decrypt round-trips,
+wrong-key rejection, integrity verification, metadata, 1 MB files and
+ML-KEM-768 compliance. [Tests page](/projects/pqguard/tests/)
+
+Reproduce: `cargo test --workspace`
+
+---
+
+## Promptbox
+
+No numeric automated suite; the checklist covers page loading, form
+submission, GitHub issue pre-fill, mobile layout, the Docker build and the
+npm package. [Tests page](/projects/prompt-inbox/tests/)
+
+---
+
+## Docs — this wiki
+
+[Tests page](/tests/)
 
 | Check | Result |
 |---|---|
-| Production build (`npm run build`, EN + PL) | ✅ 0 broken links (fails the build on broken links) |
-| Polish routes (`/Docs/pl/…`) | ✅ all verified 200 (`trailingSlash: true`) |
-| Locale parity | ✅ every English page has a Polish translation |
-| TypeScript | ✅ clean |
+| Production build (`node build.js ../wiki-src`) | ✅ 70 pages generated, 0 errors |
+| Internal links | ✅ 0 broken links; all 146 HTML/MD paths return 200 |
+| Markdown twins | ✅ 0 relative links, 0 malformed metadata |
+| Sidebar | ✅ 0 empty navigation groups |
+| Deployment | ✅ `deploy-wiki` workflow and Cloudflare Worker deploy green |
 
-Reproduce: `npm run build`
+Reproduce: `cd wiki-site && node build.js ../wiki-src`

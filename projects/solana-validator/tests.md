@@ -2,6 +2,8 @@
 
 > **110/110 tests passing** ✅
 
+Automated results for TrustNode, the from-scratch Solana-like validator.
+
 ## Test suite by crate
 
 | Crate | Tests | Status |

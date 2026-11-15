@@ -1,10 +1,10 @@
 # CyberForge
 
-<a class="tests-cta" href="./tests">🧪 View animated test results — 29/29 →</a>
+<a class="tests-cta" href="./tests">🧪 View test results — 29/29 →</a>
 
 > **A Rust cybersecurity toolkit — four focused offensive-security tools built as a Cargo workspace, with zero external services and clean stdlib-heavy implementations.**
 
-CyberForge (repository: `BartoszOsiej/CyberForge`) contains four
+CyberForge (repository: `Hartwell-Labs/CyberForge`) contains four
 standalone CLI tools written in Rust. Each tool is deliberately focused,
 single-purpose, and built to run anywhere Rust compiles — no daemons, no
 databases, no cloud dependencies.
@@ -16,10 +16,10 @@ members · **Release profile:** `lto = true`, `opt-level = 3`, stripped symbols
 
 | Tool | Purpose | Key capabilities |
 |---|---|---|
-| [NetRecon](/docs/projects/cybersec-tools/netrecon) | Concurrent TCP port scanner | CIDR expansion, hostname resolution, banner grabbing, JSON output, worker pool |
-| [ShadowScan](/docs/projects/cybersec-tools/shadowscan) | Web vulnerability scanner | Security header audit, TLS/cert inspection, reflected XSS/SQLi probes, path discovery |
-| [HashSleuth](/docs/projects/cybersec-tools/hashsleuth) | Hash identification & cracking | Fingerprinting of 15+ formats, parallel dictionary attack, masked brute force |
-| [PacketEye](/docs/projects/cybersec-tools/packeteye) | pcap traffic analyzer | Live + offline capture, protocol mix, top talkers, TCP handshake stats |
+| [NetRecon](/projects/cybersec-tools/netrecon) | Concurrent TCP port scanner | CIDR expansion, hostname resolution, banner grabbing, JSON output, worker pool |
+| [ShadowScan](/projects/cybersec-tools/shadowscan) | Web vulnerability scanner | Security header audit, TLS/cert inspection, reflected XSS/SQLi probes, path discovery |
+| [HashSleuth](/projects/cybersec-tools/hashsleuth) | Hash identification & cracking | Fingerprinting of 15+ formats, parallel dictionary attack, masked brute force |
+| [PacketEye](/projects/cybersec-tools/packeteye) | pcap traffic analyzer | Live + offline capture, protocol mix, top talkers, TCP handshake stats |
 
 ## Why Rust
 

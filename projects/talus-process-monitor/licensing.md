@@ -1,6 +1,6 @@
 # Runbook: Issuing the First Paid License
 
-> Owner-only document. Walks through the full path: payment → issue →
+> Operations runbook. Walks through the full path: payment → issue →
 > deliver → verify → track. All secrets live in `~/.secrets/talus/`
 > and are **never** pasted into chat, issues, or the repo.
 
@@ -150,7 +150,7 @@ Activate it with:
 
     talus license activate <KEY>
 
-Full activation guide: https://github.com/BartoszOsiej/talus-process-monitor/blob/master/docs/customer-activation-guide.md
+Full activation guide: https://github.com/Hartwell-Labs/talus-process-monitor/blob/master/docs/customer-activation-guide.md
 
 License details:
   License ID:  TALUS-XXXX-XXXX-XXXX

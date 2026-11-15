@@ -120,8 +120,8 @@ Open the prompt with `/`:
 
 | Command | Description |
 |---|---|
-| `/locate &lt;biome&gt; [--tp]` | Find the nearest biome by sampling chunk rings outward from the player; `--tp` teleports there |
-| `/tp &lt;x&gt; &lt;y&gt; &lt;z&gt;` | Teleport to absolute coordinates (resolved safely) |
+| `/locate <biome> [--tp]` | Find the nearest biome by sampling chunk rings outward from the player; `--tp` teleports there |
+| `/tp <x> <y> <z>` | Teleport to absolute coordinates (resolved safely) |
 
 Responses and errors appear both on stdout and in-engine as subtitle/command
 prompt messages. Teleports use `World::safe_teleport_position(...)` to avoid

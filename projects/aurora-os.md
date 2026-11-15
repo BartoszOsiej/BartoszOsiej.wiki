@@ -1,6 +1,6 @@
 # ◈ Aurora
 
-<a class="tests-cta" href="./tests">🧪 View animated test results — 56/56 →</a>
+<a class="tests-cta" href="./tests">🧪 View test results — 56/56 →</a>
 
 **A complete operating system running in your browser.**
 
@@ -42,8 +42,8 @@ external runtime dependencies**.
 ## 🚀 Quick start
 
 ```bash
-git clone https://github.com/BartoszOsiej/Aurora.git
-cd AURORA-OS
+git clone https://github.com/Hartwell-Labs/Aurora.git
+cd Aurora
 npm install
 npm run build      # bundles to dist/ (esbuild, dev-only tool)
 npm run serve      # http://localhost:8080
@@ -53,7 +53,7 @@ npm run serve      # http://localhost:8080
 |---|---|
 | `npm run build` | esbuild bundle → `dist/main.js` + copy `dist/style.css` |
 | `npm run typecheck` | strict `tsc` type checking |
-| `npm test` | runs 34 core-logic tests (EventBus, FileSystem, shell) |
+| `npm test` | runs the core-logic suite — 56 assertions (EventBus, FileSystem, shell, state) |
 | `npm run serve` | static file server for the OS |
 
 ## 🖱️ First steps inside the OS
@@ -70,10 +70,10 @@ npm run serve      # http://localhost:8080
 
 | Resource | URL |
 |---|---|
-| Source code | https://github.com/BartoszOsiej/Aurora |
-| Architecture | [Deep dive into every subsystem](/docs/projects/aurora-os/architecture) |
-| User guide | [Terminal reference, shortcuts, apps](/docs/projects/aurora-os/user-guide) |
+| Source code | https://github.com/Hartwell-Labs/Aurora |
+| Architecture | [Deep dive into every subsystem](/projects/aurora-os/architecture) |
+| User guide | [Terminal reference, shortcuts, apps](/projects/aurora-os/user-guide) |
 
 ---
 
-*Related documentation: [NV2 Engine](/docs/projects/nv2-engine/) · [CyberForge](/docs/projects/cybersec-tools/) · [LinkShort](/docs/projects/fastapi-url/) · [Novactorio](/docs/projects/factorio-web-game/)*
+*Related documentation: [NV2 Engine](/projects/nv2-engine/) · [CyberForge](/projects/cybersec-tools/) · [LinkShort](/projects/fastapi-url/) · [Novactorio](/projects/factorio-web-game/)*

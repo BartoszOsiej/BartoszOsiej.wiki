@@ -4,9 +4,10 @@
 > and translate it on the spot, straight from the browser. No key, no
 > account, no server.**
 
-This page is a live demo of the translator module built into this docs hub.
-Pick a sample below and press **Translate page** (or **Translate all**) to
-watch a page get converted to Polish — rendered right on the book page.
+This page documents the translator module built for the docs hub. When the
+viewer is embedded, readers can open a sample or their own PDF and press
+**Translate page** (or **Translate all**) to convert a page to Polish —
+rendered directly on the book page.
 
 You can also **open any PDF from your computer** with the 📂 *Open PDF*
 button (or by dragging & dropping a file onto the viewer) — it is read
@@ -27,28 +28,27 @@ entirely in your browser, never uploaded.
 | ⌨️ **Keyboard friendly** | `←` / `→` arrow keys turn the pages |
 | 📂 **Open your own PDFs** | Load any PDF from your computer (file picker or drag & drop) — processed 100% client-side |
 
-## 🧪 Try it
+## 🧪 Using the viewer
 
-1. Flip through the sample PDFs with the arrows (or `←` / `→`).
+1. Flip through the PDF with the arrows (or `←` / `→`).
 2. Set the target language (default: **Polski**).
 3. Press **Translate page** — the translation appears in the panel and on the page.
 4. Press **Translate all** to translate the whole book.
-5. **Open your own PDF** — click 📂 *Open PDF* and pick a file, or just drag &
+5. **Open your own PDF** — click 📂 *Open PDF* and pick a file, or drag &
    drop it onto the viewer. The file is processed entirely in your browser.
-6. Embed the component with a different `src` to show a static PDF instead.
 
 ## 🔌 Embedding it in your docs
 
 The component is registered globally, so any Markdown page can embed it:
 
 ```md
-
+<PdfBookViewer src="/pdfs/sample-english.pdf" title="My Book" />
 ```
 
 To let readers open their own PDF (no `src`), embed it without a source:
 
 ```md
-
+<PdfBookViewer title="Upload your PDF" />
 ```
 
 In both cases the 📂 *Open PDF* button and drag & drop are available.
@@ -76,7 +76,7 @@ PDF (URL) ──► pdf.js ──► canvas pages ──► book layout (spread 
 ```
 
 - **Rendering:** [pdf.js](https://mozilla.github.io/pdf.js/) renders every page
-  to a `&lt;canvas&gt;`. The worker and the standard-14 font data are vendored in
+  to a `<canvas>`. The worker and the standard-14 font data are vendored in
   `public/pdfjs/` so the viewer works offline — no CDN.
 - **Local files:** picking a file (or dropping it) reads it with
   `File.arrayBuffer()` and hands the raw bytes to `pdf.js`
@@ -110,10 +110,12 @@ is tried first. The docs stay free and keyless for everyone else.
 
 ## 📄 Sample files
 
-The two demo PDFs are bundled with the module in `public/pdfs/`:
+The module expects two demo PDFs in `public/pdfs/`:
 
 - `sample-english.pdf` — 3 pages of English text
 - `sample-polish.pdf` — 2 pages of Polish text
+
+They are part of the original docs bundle, not of this wiki build.
 
 ## 📚 Related
 

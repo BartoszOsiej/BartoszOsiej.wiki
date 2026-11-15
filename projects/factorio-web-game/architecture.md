@@ -1,4 +1,4 @@
-# Architecture
+# Novactorio — Architecture
 
 Novactorio is deliberately framework-free on the rendering side. The game
 loop, simulation, and drawing are hand-written on the Canvas 2D API; React is

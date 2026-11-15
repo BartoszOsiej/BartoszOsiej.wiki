@@ -1,9 +1,7 @@
 # Tests — Externum
 
 Full automated test results for **Externum v4.4.0 "Titan"**, verified on
-2026-11-12 (Linux, Python 3.14). Scroll down — the counters count up, the bars
-fill in and every row animates as it enters the viewport. Use **▶ Replay
-animation** to run it again.
+2026-11-12 (Linux, Python 3.14).
 
 **452 tests — 452 passed, 0 failed** (4.35 s).
 

@@ -1,13 +1,13 @@
 # 🔗 Supply chain & engineering standards
 
-These gates apply across the organisation. They are enforced by CI, not by
+These gates apply across the organization. They are enforced by CI, not by
 convention:
 
 - **Tests and CI on every push** — a feature that doesn't ship with CI doesn't ship.
 - **CodeQL static analysis** on all active repositories.
-- **Continuous fuzzing** on talus' eBPF pipeline.
+- **Continuous fuzzing** on the Talus eBPF pipeline.
 - **Signed releases with provenance** — Sigstore-style attestation on release assets.
-- **SBOM (SPDX)** attached to every talus release.
+- **SBOM (SPDX)** attached to every Talus release.
 
 ## 🔍 Supply-chain posture
 
@@ -16,7 +16,7 @@ continuously. Release assets are verifiable end-to-end: from source commit,
 through the build workflow, to the published binary and its attestation file.
 
 ```text
-# what you can verify on every talus release
+# what you can verify on every Talus release
 1. source commit     -> tag -> release (linked)
 2. build workflow    -> build-provenance.yml (public logs)
 3. attestation.jsonl -> matches the published binary
@@ -25,15 +25,15 @@ through the build workflow, to the published binary and its attestation file.
 
 ## 📦 Packages & channels
 
-Everything we ship is open source and lives in public registries. Same code,
-same versions, everywhere:
+Public releases live in public registries. The same code and version are
+published everywhere:
 
 | Product | Registry | Install / link |
 |---|---|---|
-| talus-process-monitor | PyPI | `pip install talus-process-monitor` |
+| Talus Process Monitor | PyPI | `pip install talus-process-monitor` |
 | | crates.io | [process-monitor](https://docs.rs/crate/process-monitor/latest) |
 | | GitHub Packages | `ghcr.io/hartwell-labs/talus-process-monitor` |
-| externum | PyPI | `pip install externum` |
+| Externum | PyPI | `pip install externum` |
 
 ## 🆘 Support
 

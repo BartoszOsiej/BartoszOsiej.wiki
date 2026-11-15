@@ -52,11 +52,11 @@ verification disabled (assessment, not trust validation):
 
 ## Phase 3: Injection probes
 
-**Reflected XSS** — 4 payloads sent as `/?q=&lt;payload&gt;` with URL encoding;
+**Reflected XSS** — 4 payloads sent as `/?q=<payload>` with URL encoding;
 if the response body contains the raw payload, a potential reflected XSS is
 reported.
 
-**Error-based SQLi** — 5 payloads sent as `/?id=&lt;payload&gt;`; the response is
+**Error-based SQLi** — 5 payloads sent as `/?id=<payload>`; the response is
 scanned for 13 SQL error signatures:
 
 ```

@@ -12,7 +12,7 @@ JSON-lines for pipeline integration.
 
 **Key design points:**
 
-- Fixed worker pool (default 128 threads) with a shared `Mutex&lt;VecDeque&gt;`
+- Fixed worker pool (default 128 threads) with a shared `Mutex<VecDeque>`
   work queue
 - `TcpStream::connect_timeout` — no OS-level connect hangs
 - Deterministic service-name mapping for 50+ well-known ports

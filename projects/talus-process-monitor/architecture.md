@@ -167,7 +167,7 @@ sparkline rate charts.
 
 `stats_sorted` returns processes ranked by current `opens/s` for the TUI's
 "Top processes" panel. `top_files(n)` returns the N most-opened files with
-normalised Shannon entropy scores. `extension_counts` feeds the "File Types"
+normalized Shannon entropy scores. `extension_counts` feeds the "File Types"
 panel. `uptime` and `total_lost` feed the status bar.
 
 ### 3.4 Output layer
@@ -196,7 +196,7 @@ their modes; with no flags and a TTY stdout, the TUI is the default (non-TTY
 stdout defaults to plain, keeping pipes clean).
 
 The TUI uses a resizable 3-column layout with 7 panels:
-- **Left**: scrollable event log with search/filter, colour-coded EXEC/OPEN/CONNECT/ALERT tags
+- **Left**: scrollable event log with search/filter, color-coded EXEC/OPEN/CONNECT/ALERT tags
 - **Middle**: hierarchical process tree (top) + file-type frequency bars (bottom)
 - **Right**: network connections (top) + top-files with entropy (middle) + alerts (bottom)
 
@@ -253,18 +253,18 @@ runtime. One JSON checkpoint holds three specialist heads:
 | `persistence` | 10 → 12 → 2 | normal / suspect |
 
 Pipeline: every eBPF event feeds a per-PID `PidFeatures` accumulator (10
-normalised behavioural features, 1-second half-life decay). When the heuristic
+normalized behavioral features, 1-second half-life decay). When the heuristic
 fires an alert, the current embedding is (a) scored by all three heads and
 attached to the `Alert`, and (b) used as an online training sample against
 transparent heuristic teachers — one backprop step, gradient-clipped and
 update-bounded so no single sample can explode the weights (non-finite
-weights are sanitised to 0.0 instead of poisoning the checkpoint with JSON
+weights are sanitized to 0.0 instead of poisoning the checkpoint with JSON
 `null`).
 
 Checkpoints autosave every 30 s from the monitor poll loop (the TUI and web
 server own the `Monitor`, so a shutdown hook is not always reachable) and
 reload on the next start; `training_samples` survives restarts. Weight init
-is a seeded LCG — identical architectures always initialise identically, so
+is a seeded LCG — identical architectures always initialize identically, so
 tests are reproducible.
 
 ---

@@ -1,6 +1,6 @@
 # 💬 Meshcore — P2P Chat
 
-<a class="tests-cta" href="./tests">🧪 View animated test results — 22/22 →</a>
+<a class="tests-cta" href="./tests">🧪 View test results — 22/22 →</a>
 
 **Serverless peer-to-peer chat with an automatic relay fallback.** It runs on
 static hosting (GitHub Pages) — zero servers, zero databases, zero accounts.
@@ -90,7 +90,7 @@ bridge it are dead or paid (2026). That is why every message is also
 
 ```bash
 git clone https://github.com/BartoszOsiej/Meshcore.git
-cd n2-mesh
+cd Meshcore
 python3 -m http.server 8080
 # open http://localhost:8080
 ```
@@ -107,5 +107,5 @@ python3 -m http.server 8080
 
 ## More
 
-- [Architecture & technical details](/docs/projects/n2-mesh/architecture)
+- [Architecture & technical details](/projects/n2-mesh/architecture)
 - [Repo: BartoszOsiej/Meshcore](https://github.com/BartoszOsiej/Meshcore)

@@ -1,6 +1,6 @@
 # Novactorio
 
-<a class="tests-cta" href="./tests">🧪 View animated quality gates — typecheck · build · lint →</a>
+<a class="tests-cta" href="./tests">🧪 View quality gates — typecheck · build · lint →</a>
 
 > **A browser factory-automation game in the spirit of Factorio, written from scratch in TypeScript with a hand-built Canvas 2D engine.**
 
@@ -64,6 +64,6 @@ Factorio-web-game/
 
 ## Related pages
 
-- [Architecture](/docs/projects/factorio-web-game/architecture) — engine, renderer, world, UI layering
-- [Gameplay Systems](/docs/projects/factorio-web-game/gameplay) — supply chains, belts, pipes, enemies, pollution
-- [Backend & Monetization](/docs/projects/factorio-web-game/backend) — Supabase, Stripe, edge functions
+- [Architecture](/projects/factorio-web-game/architecture) — engine, renderer, world, UI layering
+- [Gameplay Systems](/projects/factorio-web-game/gameplay) — supply chains, belts, pipes, enemies, pollution
+- [Backend & Monetization](/projects/factorio-web-game/backend) — Supabase, Stripe, edge functions

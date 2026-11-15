@@ -30,34 +30,33 @@ program executor.
 
 ## ⚙️ Architecture
 
-```mermaid
-flowchart TB
-    subgraph "Validator Node"
-        POH["⏱️ PoH Clock\nSHA-256 hash chain\nVerifiable delay function"]
-        TOWER["🗼 Tower BFT\nFork choice + lockout\n2/3 supermajority"]
-        TX["⚙️ Tx Processor\nSealevel scheduler\nParallel execution"]
-        VM["🖥️ Program Executor\nSystem program\nToken program"]
-        ACCT["💾 Accounts DB\nAppend-only store\nMerkle state root"]
-        TURB["📡 Turbine\nReed-Solomon erasure\nNeighborhood tree"]
-        GOSS["🌐 Gossip\nCRDS data store\nPush/pull protocol"]
-        RPC["🔌 RPC Server\nJSON-RPC 2.0\nAccount queries"]
-    end
+```text
+Validator node
 
-    POH --> TOWER
-    TX --> VM
-    VM --> ACCT
-    TOWER --> TURB
-    TX --> POH
-    GOSS --> TURB
-    ACCT --> RPC
+  ┌──────────────┐   ┌──────────────┐   ┌──────────────┐
+  │  PoH clock   │──►│  Tower BFT   │──►│   Turbine    │
+  │ SHA-256 chain│   │ fork choice  │   │ erasure codes│
+  └──────▲───────┘   └──────────────┘   └──────▲───────┘
+         │                                      │
+  ┌──────┴───────┐   ┌──────────────┐          │
+  │ Tx processor │──►│   Program    │          │
+  │   Sealevel   │   │   executor   │          │
+  └──────────────┘   └──────┬───────┘          │
+                            ▼                  │
+                     ┌──────────────┐   ┌──────┴───────┐
+                     │  Accounts DB │──►│  RPC server  │
+                     │  Merkle root │   │  JSON-RPC 2.0│
+                     └──────────────┘   └──────────────┘
+
+  Gossip (CRDS) ──► Turbine
 ```
 
 ## 🚀 Quick start
 
 ```bash
 # Build
-git clone https://github.com/BartoszOsiej/solana-validator.git
-cd solana-validator
+git clone https://github.com/Hartwell-Labs/TrustNode.git
+cd TrustNode
 cargo build --release
 
 # Run validator (with block production)
@@ -73,7 +72,7 @@ cargo build --release
 ## 📁 Workspace Structure
 
 ```
-solana-validator/
+TrustNode/
 ├── crates/
 │   ├── poh/                    # Proof of History clock
 │   ├── accounts/               # State storage
@@ -94,8 +93,8 @@ Measured on Linux x86_64:
 | Benchmark | Result |
 |---|---|
 | **PoH throughput** | ~1M hashes/sec (SHA-256) |
-| **Accounts DB insert** | 10K accounts in &lt;50ms |
-| **State root computation** | 1K accounts in &lt;1ms |
+| **Accounts DB insert** | 10K accounts in <50ms |
+| **State root computation** | 1K accounts in <1ms |
 | **Erasure coding** | 100 encode/decode cycles |
 | **Transaction execution** | 10K txs/sec |
 | **Slot time** | ~400ms (configurable) |
@@ -160,5 +159,5 @@ the core concepts of Solana's architecture but lacks many production features
 
 ## 🔗 Links
 
-- [GitHub](https://github.com/BartoszOsiej/solana-validator)
+- [GitHub](https://github.com/Hartwell-Labs/TrustNode)
 - [Solana Whitepaper](https://solana.com/solana-whitepaper.pdf)

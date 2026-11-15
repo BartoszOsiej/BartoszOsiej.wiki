@@ -37,7 +37,7 @@ sudo talus monitor --diagnose
 
 ## Getting help
 
-- Non-sensitive issues: [GitHub issues](https://github.com/BartoszOsiej/talus-process-monitor/issues)
+- Non-sensitive issues: [GitHub issues](https://github.com/Hartwell-Labs/talus-process-monitor/issues)
 - License / seat / billing: use the email in your purchase receipt.
 
 See also: [Quickstart](quickstart.md) · [Configuration](configuration.md) · [License API](api.md).

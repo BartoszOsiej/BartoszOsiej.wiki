@@ -1,6 +1,6 @@
 # 📜 Externum
 
-<a class="tests-cta" href="./tests">🧪 View animated test results — 452/452 →</a>
+<a class="tests-cta" href="./tests">🧪 View test results — 452/452 →</a>
 
 **Externum v4.4.0 "Titan"** — a typed programming language that fuses
 Python's readability, binary performance and Bash's system control into one

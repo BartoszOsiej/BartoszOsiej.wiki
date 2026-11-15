@@ -1,6 +1,6 @@
 # VIVIA: Beyond the Known (formerly NV2 Engine)
 
-<a class="tests-cta" href="./tests">🧪 View animated test results — 224 passed / 225 total →</a>
+<a class="tests-cta" href="./tests">🧪 View test results — 115/116 (1 ignored) →</a>
 
 > **A complete voxel survival sandbox with AI-powered terrain, multiplayer networking, and a custom neural network — built from scratch in Rust. Premiering on Epic Games Store, August 2026.**
 
@@ -42,7 +42,7 @@ Epic Online Services · C#/.NET 8 (content tools) · Python (AI/texture tools)
 | **Texture head** | 8→12→6 — procedural texture-style selection |
 | **Input features** | 8 terrain features: height, slope, temperature, humidity, water distance, plant density, light, noise seed |
 | **Output classes** | 4 vegetation classes: flowers, ferns/water plants, sticks/decorations, pebbles/rocks |
-| **Background training** | Continuous thread, 240+ samples/epoch across all heads, &lt;1% CPU overhead |
+| **Background training** | Continuous thread, 240+ samples/epoch across all heads, <1% CPU overhead |
 | **Training method** | Online SGD + cross-entropy, backprop through all layers; trains on player feedback, online climate data (offline-safe) and synthetic samples |
 | **Checkpoints** | Single JSON file; legacy 8→16→4 checkpoints migrate automatically |
 | **Vegetation blocks** | 22 new block types: roses, tulips (4 colors), dandelions, cornflower, allium, azalea, ferns, lily pads, seagrass, kelp, moss carpet, vines, sticks, pebbles |
@@ -162,15 +162,15 @@ cargo run --release -- --connect 127.0.0.1:26400 --name Bob
 
 | Page | Contents |
 |---|---|
-| [Architecture](/docs/projects/nv2-engine/architecture) | Full runtime, renderer, world, UI layering — module by module |
-| [Gameplay](/docs/projects/nv2-engine/gameplay) | Controls, interaction, inventory, crafting, commands, persistence |
-| [Blocks & Biomes](/docs/projects/nv2-engine/blocks) | Complete 97-block registry, tool tiers, 9 biome definitions, ores |
-| [Crafting Reference](/docs/projects/nv2-engine/crafting) | Every recipe with exact patterns |
-| [Water Simulation](/docs/projects/nv2-engine/water) | Liquid encoding, solver, and rendering internals |
-| [AI Vegetation System](/docs/projects/nv2-engine/ai) | Network math, training loop, hyperparameters, integration |
-| [Performance](/docs/projects/nv2-engine/performance) | GPU bandwidth, culling, meshing budgets, profiles |
-| [Development](/docs/projects/nv2-engine/development) | Build, module map, testing, extending the engine |
-| [Roadmap & Changelog](/docs/projects/nv2-engine/roadmap) | History, Phase 2 plans, known limitations |
+| [Architecture](/projects/nv2-engine/architecture) | Full runtime, renderer, world, UI layering — module by module |
+| [Gameplay](/projects/nv2-engine/gameplay) | Controls, interaction, inventory, crafting, commands, persistence |
+| [Blocks & Biomes](/projects/nv2-engine/blocks) | Complete 97-block registry, tool tiers, 9 biome definitions, ores |
+| [Crafting Reference](/projects/nv2-engine/crafting) | Every recipe with exact patterns |
+| [Water Simulation](/projects/nv2-engine/water) | Liquid encoding, solver, and rendering internals |
+| [AI Vegetation System](/projects/nv2-engine/ai) | Network math, training loop, hyperparameters, integration |
+| [Performance](/projects/nv2-engine/performance) | GPU bandwidth, culling, meshing budgets, profiles |
+| [Development](/projects/nv2-engine/development) | Build, module map, testing, extending the engine |
+| [Roadmap & Changelog](/projects/nv2-engine/roadmap) | History, Phase 2 plans, known limitations |
 
 ---
 
@@ -193,7 +193,7 @@ the game title on all store pages and marketing material is **VIVIA**.
 | Metric | Value |
 |---|---|
 | Source files | 47 `.rs` files + 10 `.wgsl` shaders |
-| Test cases | 224 passed / 225 total (3 ignored) |
+| Test cases | 115 passed / 116 total (1 ignored) |
 | GLB models | 11 AI mesh families, ~45 MB total |
 | Block types | 97 |
 | Biomes | 9 climate-driven |

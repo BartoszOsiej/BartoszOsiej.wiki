@@ -5,15 +5,15 @@
 ### Phase 2 — model sharing, datasets, player preferences (2026-08-13)
 
 1. **Community model sharing** — portable `nv2-model-bundle` export/import
-   (`/ai_export`, `/ai_import`), NaN-sanitised and persisted on import.
+   (`/ai_export`, `/ai_import`), NaN-sanitized and persisted on import.
 2. **Training-dataset import** — `/ai_dataset <path> [epochs]` trains the
    vegetation head on validated JSON datasets.
 3. **Player-preference learning** — per-class counters in the checkpoint
    (backward compatible), blended into training targets (30%).
-4. **NaN checkpoint hardening** — gradient clipping, sanitise-on-save,
+4. **NaN checkpoint hardening** — gradient clipping, sanitize-on-save,
    tolerant load; fixed a real corruption bug.
 
-Suite: **96 passed / 0 failed** (97 total incl. ignored release benchmark).
+Current suite: **115 passed / 0 failed** (116 total including the ignored release benchmark).
 
 ### AI Phase 1 — vegetation intelligence (v1.0.0, complete)
 
@@ -52,7 +52,7 @@ Suite: **96 passed / 0 failed** (97 total incl. ignored release benchmark).
 | Ferns | None | Wet, shaded areas |
 | Sticks/pebbles | None | Natural distribution |
 | Learning | — | Continuous background training |
-| FPS impact | — | None (&lt;1%) |
+| FPS impact | — | None (<1%) |
 
 ## Roadmap — Phase 2
 

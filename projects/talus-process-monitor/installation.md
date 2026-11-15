@@ -106,9 +106,9 @@ Artifacts are also served from Cloudflare R2 at
 | MIT | `https://download.hartwell-labs.pl/mit/0.8.4/talus-monitor` | public, immutable, edge-cached |
 | Enterprise | `https://download.hartwell-labs.pl/enterprise/0.8.4/talus-monitor-enterprise` | requires `X-Talus-License` |
 
-The Enterprise path verifies the key signature, checks that the licence exists,
+The Enterprise path verifies the key signature, checks that the license exists,
 is not revoked or expired, and has `tier = enterprise`. The bucket itself is
-private: there is no public bucket URL, so the licence check cannot be bypassed.
+private: there is no public bucket URL, so the license check cannot be bypassed.
 
 ```bash
 curl -fLO https://download.hartwell-labs.pl/mit/0.8.4/talus-monitor

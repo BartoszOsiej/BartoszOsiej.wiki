@@ -4,7 +4,7 @@ NV2 Engine embeds a small neural network — **MeMLP** (Modular embedded
 Multi-layer Perceptron Model) — that decides where vegetation belongs,
 classifies biomes from climate features and selects procedural texture
 styles. It trains **in the background while you play** with zero FPS impact
-(&lt;1% CPU overhead). Everything lives in-process: pure CPU, one JSON
+(<1% CPU overhead). Everything lives in-process: pure CPU, one JSON
 checkpoint, no cloud, no GPU.
 
 Implementation: `world/memplp.rs` (MeMLP core) + `world/ai_generator.rs`
@@ -176,7 +176,7 @@ pub struct TerrainAI {  // wraps the MeMLP, engine-facing API is stable
 
 Models are portable. `/ai_export <path> [author]` writes an `nv2-model-bundle`
 — the full checkpoint wrapped with author / description / biome-hint
-metadata — and `/ai_import <path>` loads any shared bundle, sanitises it and
+metadata — and `/ai_import <path>` loads any shared bundle, sanitizes it and
 persists it to the runtime checkpoint. API: `AISystem::export_model` /
 `import_model`. This is the local half of the cloud-sharing roadmap: files
 can already be exchanged between players and servers.
@@ -231,11 +231,11 @@ full numbers in `TEST_REPORT.md`.
   parameters; non-bundle files are rejected
 - **Datasets import and train** — validation rejects empty/mismatched files
 - **Preferences shift targets** — the blend leans toward the player's
-  favourite class and survives checkpoint round-trips
+  favorite class and survives checkpoint round-trips
 
 > Robustness: `Mlp::train` clips gradients (±5) and bounds per-parameter
-> updates (±1), `save_checkpoint` sanitises NaN/Inf before writing, and
-> `load_checkpoint` tolerates NaN weights serialised as JSON `null`.
+> updates (±1), `save_checkpoint` sanitizes NaN/Inf before writing, and
+> `load_checkpoint` tolerates NaN weights serialized as JSON `null`.
 
 ## Roadmap (Phase 2)
 

@@ -1,7 +1,7 @@
 # 📁 Projects
 
 > **The complete registry of every project we build and maintain.**
-> Repo → what it is → stack → docs. One page, always current.
+> Project → repository → docs. One page, always current.
 > Source of truth: this wiki. The registry below is the canonical entry point
 > for every project.
 

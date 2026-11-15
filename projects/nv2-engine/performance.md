@@ -76,7 +76,7 @@ All tunables below are centralized in `settings.rs` and switched by the
 
 `AppSettings` is serialized with serde (pretty JSON), loaded with graceful
 fallbacks on parse/read errors, and exposed through `SharedSettings`
-(an `Arc<RwLock&lt;AppSettings&gt;>`) for safe concurrent access.
+(an `Arc<RwLock<AppSettings>>`) for safe concurrent access.
 
 ## AI implementation impact (measured)
 
