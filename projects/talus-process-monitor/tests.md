@@ -11,7 +11,7 @@ the unit tests, the licensing flow is verified end-to-end against the
 production activation server — 18/18 HTTP scenarios (activation,
 idempotent re-activation, seat limits, expiry, revocation, rate limiting,
 binary E2E with the real `talus` binary); see
-[TEST_REPORT_SECURE_LICENSING.md](https://github.com/BartoszOsiej/talus-process-monitor/blob/master/TEST_REPORT_SECURE_LICENSING.md).
+[TEST_REPORT_SECURE_LICENSING.md](https://github.com/Hartwell-Labs/talus-process-monitor/blob/master/docs/TEST_REPORT_SECURE_LICENSING.md).
 
 ## Reproduce
 

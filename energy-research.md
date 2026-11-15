@@ -6,9 +6,8 @@
 > three problems — micro-power where autonomy matters, multi-day storage
 > for the lull, and firm baseload for the backbone.
 >
-> All papers are open-access (CC-BY-4.0), readable in the browser below,
-> and downloadable as PDF. Source `.tex` files are available in the
-> repository.
+> All papers are open-access (CC-BY-4.0). Full abstracts and key results
+> are below; the typeset PDFs are available from the author on request.
 
 ---
 
@@ -28,14 +27,6 @@ Technical Review and Feasibility Analysis**
 | **License** | CC-BY-4.0 |
 | **Keywords** | betavoltaics · nuclear battery · Ni-63 · tritium · diamond semiconductors · mobile power |
 | **Language** | English |
-| **File** | [`atomic_battery.pdf`](/papers/atomic_battery.pdf) (350 kB) |
-
-### 📖 Full text (read in the browser)
-
-  
-
-**Direct links:** [⬇ Download PDF](/papers/atomic_battery.pdf)
-
 ### 📋 Abstract
 
 > We review the physics, materials, and economics of betavoltaic nuclear
@@ -73,14 +64,6 @@ Solution for Multi-Day Energy Storage**
 | **License** | CC-BY-4.0 |
 | **Keywords** | iron–air battery · long-duration storage · grid storage · LCOS · Form Energy · dunkelflaute |
 | **Language** | English |
-| **File** | [`iron_air.pdf`](/papers/iron_air.pdf) (283 kB) |
-
-### 📖 Full text (read in the browser)
-
-  
-
-**Direct links:** [⬇ Download PDF](/papers/iron_air.pdf)
-
 ### 📋 Abstract
 
 > Iron–air batteries convert iron to rust and back — an electrochemistry
@@ -121,14 +104,6 @@ Source of Clean Baseload Power**
 | **License** | CC-BY-4.0 |
 | **Keywords** | superhot rock · supercritical geothermal · EGS · gyrotron drilling · firm power · baseload · LCOE |
 | **Language** | English |
-| **File** | [`superhot_geothermal.pdf`](/papers/superhot_geothermal.pdf) (277 kB) |
-
-### 📖 Full text (read in the browser)
-
-  
-
-**Direct links:** [⬇ Download PDF](/papers/superhot_geothermal.pdf)
-
 ### 📋 Abstract
 
 > Wind and solar solved the cost problem; iron–air storage is solving

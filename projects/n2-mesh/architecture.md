@@ -133,4 +133,4 @@ discovery: presence on 'n2mesh/room' ──► dial() ──► SDP/ICE via rela
 ## Repo
 
 [BartoszOsiej/Meshcore](https://github.com/BartoszOsiej/Meshcore) ·
-[Live](https://bartoszosiej.github.io/n2-mesh/)
+[Live](https://bartoszosiej.github.io/Meshcore/)

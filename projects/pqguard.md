@@ -109,6 +109,6 @@ algorithms can be decrypted by future quantum computers. **pqguard** protects ag
 
 ## 🔗 Links
 
-- [GitHub](https://github.com/BartoszOsiej/pqguard)
-- [crates.io](https://crates.io/crates/pqguard)
+- [GitHub](https://github.com/Hartwell-Labs/quantum-shield)
+- [Rust docs](https://docs.rs/pqguard/latest/pqguard/)
 - [Landing page](https://hartwell-labs.pl/quantum-shield/)

@@ -14,14 +14,14 @@ Legend: ✅ pass · ⚠️ partial (see notes) · ❌ fail
 | 1 | [NV2 Engine](#nv2-engine-nv2_engine) | `cargo test` | 99 | 98 | 0 | 1 (release bench) | ✅ | [tests](/docs/projects/nv2-engine/tests/) |
 | 2 | [CyberForge](#cybersec-toolkit-cybersec-tools) | `cargo test --workspace` | 29 | 29 | 0 | 0 | ✅ | [tests](/docs/projects/cybersec-tools/tests/) |
 | 3 | [Talus](#talus-process-monitor-talus-process-monitor) | `cargo test` | 95 | 95 | 0 | 0 | ✅ | [tests](/docs/projects/talus-process-monitor/tests/) |
-| 4 | [Externum](#externum-externum) | `unittest discover` | 120 | 120 | 0 | 0 | ✅ | [tests](/docs/projects/externum/tests/) |
+| 4 | [Externum](#externum-externum) | `unittest discover` | 452 | 452 | 0 | 0 | ✅ | [tests](/docs/projects/externum/tests/) |
 | 5 | [Aurora](#aurora-os-aurora-os) | `npm test` + `tsc` | 56 | 56 | 0 | 0 | ✅ | [tests](/docs/projects/aurora-os/tests/) |
 | 6 | [Novactorio](#novactorio--factorio-web-game-factorio-web-game) | typecheck + build + lint | — | — | — | — | ✅ | [tests](/docs/projects/factorio-web-game/tests/) |
 | 7 | [LinkShort](#linkshort--fastapi-url-shortener-fastapi-url) | `pytest tests/` | 15 | 15 | 0 | 0 | ✅ | [tests](/docs/projects/fastapi-url/tests/) |
 | 8 | [Meshcore](#n2-mesh-n2-mesh) | `npm test` | 22 | 22 | 0 | 0 | ✅ | [tests](/docs/projects/n2-mesh/tests/) |
 | 9 | [Docs — this site](#docs--this-site) | `npm run build` | — | — | — | — | ✅ | [tests](/docs/tests/) |
 
-**Σ 350 automated tests · 349 passed · 0 failed** (+ build/lint/typecheck
+**Σ 768 automated tests · 767 passed · 0 failed** (+ build/lint/typecheck
 gates on the web projects).
 
 > 🧪 Every project also has a dedicated **animated tests page** (EN:
@@ -115,7 +115,7 @@ Reproduce: `cargo test --workspace`
 | Unit tests (`cargo test`) | ✅ 95 passed, 0 failed — monitor core (36), licensing (30), MeMLP (17), audit (6), sandbox (6) |
 | Clippy | ✅ 0 warnings with `-D warnings` |
 | `cargo fmt --check` | ✅ clean |
-| Licensing E2E | ✅ 18/18 HTTP scenarios green against the production activation server (see [TEST_REPORT_SECURE_LICENSING.md](https://github.com/BartoszOsiej/talus-process-monitor/blob/master/TEST_REPORT_SECURE_LICENSING.md)) |
+| Licensing E2E | ✅ 18/18 HTTP scenarios green against the production activation server (see [TEST_REPORT_SECURE_LICENSING.md](https://github.com/Hartwell-Labs/talus-process-monitor/blob/master/docs/TEST_REPORT_SECURE_LICENSING.md)) |
 | `unsafe` blocks | ⚠️ 52 (eBPF syscall/interop layer — expected and reviewed) |
 
 > The `process-monitor-ebpf` crate targets `bpfel-unknown-none` and cannot be
@@ -127,18 +127,23 @@ Reproduce: `cargo test`
 
 ## Externum (`externum`)
 
-**120 tests** — pure Python, no dependencies. [Animated page](/docs/projects/externum/tests/)
+**452 tests** — pure Python, no dependencies; v4.4.0 "Titan" suite verified
+2026-11-12. [Animated page](/docs/projects/externum/tests/)
 
-| Test class | Stage | Tests | Result |
+| Test module | Area | Tests | Result |
 |---|---|---|---|
-| `TestLexer` | Lexer | 10 | ✅ |
-| `TestParser` | Parser | 28 | ✅ |
-| `TestCompiler` | Compiler | 6 | ✅ |
-| `TestRuntime` | Runtime conformance | 55 | ✅ |
-| `TestMultilineLiterals` | Extra: multi-line literals | 5 | ✅ |
-| `TestClassesWithBlankLines` | Extra: classes with blank lines | 2 | ✅ |
-| `TestMoreFeatures` | Extra: comprehensions, bitwise, `with`/`assert`, f-strings… | 12 | ✅ |
-| `TestTernaryAndUnpacking` | Extra: ternary expressions, tuple-unpacking swaps | 2 | ✅ |
+| `test_externum` | Core lexer, parser, compiler, runtime | 113 | ✅ |
+| `test_v4` | v4 language surface | 115 | ✅ |
+| `test_analysis` | Macros and static analysis | 40 | ✅ |
+| `test_extra` | Comprehensions, bitwise, `with`, f-strings | 38 | ✅ |
+| `test_v440_features` | Titan VM parity regressions | 33 | ✅ |
+| `test_smoke` | End-to-end smoke tests | 32 | ✅ |
+| `test_drm` | License keys and tamper detection | 26 | ✅ |
+| `test_translate` | Python/Rust → Externum round-trips | 22 | ✅ |
+| `test_diagnostics` | Diagnostics and error reporting | 12 | ✅ |
+| `test_vm_bytecode` | EXBC compiler and VM | 12 | ✅ |
+| `test_genexpr_and_vmclass` | Generator expressions, VM classes | 6 | ✅ |
+| `test_differential` | Python vs VM output parity | 3 | ✅ |
 
 Reproduce: `python3 -m unittest discover -s tests`
 

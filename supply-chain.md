@@ -31,7 +31,7 @@ same versions, everywhere:
 | Product | Registry | Install / link |
 |---|---|---|
 | talus-process-monitor | PyPI | `pip install talus-process-monitor` |
-| | crates.io | [process-monitor](https://crates.io/crates/process-monitor) |
+| | crates.io | [process-monitor](https://docs.rs/crate/process-monitor/latest) |
 | | GitHub Packages | `ghcr.io/hartwell-labs/talus-process-monitor` |
 | externum | PyPI | `pip install externum` |
 

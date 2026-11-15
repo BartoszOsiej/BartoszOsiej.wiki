@@ -28,7 +28,7 @@ flowchart LR
     A --> H["handled + closed"]
 ```
 
-1. Open [bartoszosiej.github.io/prompt-inbox](https://bartoszosiej.github.io/prompt-inbox/)
+1. Open [bartoszosiej.github.io/Promptbox](https://bartoszosiej.github.io/Promptbox/)
 2. Pick a project, type a prompt, hit **Submit**
 3. A pre-filled GitHub issue opens in the browser
 4. The coding agent picks it up, handles it, and closes the issue
@@ -68,5 +68,5 @@ When the user says "check the inbox":
 
 - [GitHub](https://github.com/BartoszOsiej/Promptbox)
 - [npm](https://www.npmjs.com/package/prompt-inbox)
-- [Live](https://bartoszosiej.github.io/prompt-inbox/)
+- [Live](https://bartoszosiej.github.io/Promptbox/)
 - [GHCR](https://github.com/BartoszOsiej/Promptbox/pkgs/container/prompt-inbox)

@@ -25,17 +25,12 @@ Squeezed-State Compressed Sensing MRI**
 | **Concept DOI** | [`10.5281/zenodo.21700268`](https://doi.org/10.5281/zenodo.21700268) |
 | **Keywords** | quantum imaging · MRI · squeezed states · teleportation · Josephson parametric amplifier |
 | **Language** | English |
-| **File** | [`QFT_paper.pdf`](/papers/QFT_paper.pdf) (313.7 kB) |
+| **File** | [`QFT_paper.pdf`](https://zenodo.org/records/21701871/files/QFT_paper.pdf?download=1) (313.7 kB) |
 | **Zenodo record** | [zenodo.org/records/21701871](https://zenodo.org/records/21701871) |
 
-### 📖 Full text (read in the browser)
+### 📖 Full text
 
-The complete preprint is embedded below — flip through it with the arrows
-(or `←` / `→`), or download the PDF directly:
-
-  
-
-**Direct links:** [⬇ Download PDF](/papers/QFT_paper.pdf) ·
+**Direct links:** [⬇ Download PDF](https://zenodo.org/records/21701871/files/QFT_paper.pdf?download=1) ·
 [Open on Zenodo](https://zenodo.org/records/21701871) ·
 [Resolve DOI](https://doi.org/10.5281/zenodo.21701871)
 
@@ -238,6 +233,6 @@ Microelectrode Arrays (Version 2). Zenodo. https://doi.org/10.5281/zenodo.219306
 
 ## 📚 Related
 
-- [QA & Test Reports](/docs/qa/)
-- [NV2 Engine — AI/ML](/docs/projects/nv2-engine/ai/)
-- [Project catalog](/docs/projects/)
+- [QA & Test Reports](/quality-assurance/)
+- [NV2 Engine — AI/ML](/projects/nv2-engine/ai/)
+- [Project catalog](/projects/)

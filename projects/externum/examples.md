@@ -1,7 +1,8 @@
 # Examples
 
-All examples run on the current version — covered by 118 tests
-(`python3 -m unittest discover -s tests`).
+All examples run on **v4.4.0 "Titan"** — covered by 452 tests
+(`python3 -m unittest discover -s tests`). `pokedex.ext` and `hardcore.ext`
+produce identical output on both execution backends.
 
 ## Pokedex — the full language demo
 
@@ -141,4 +142,26 @@ print(mathx.factorial(5)) # 120
 ```bash
 externum examples/hello.ext --target python -o hello.py
 python3 hello.py
+```
+
+## Compiling to bytecode
+
+```bash
+externum compile examples/hello.ext --target bytecode -o hello.exbc
+externum run hello.exbc        # runs without the .ext source
+```
+
+## Running on the VM
+
+```bash
+externum run examples/pokedex.ext --backend vm
+externum vm examples/pokedex.ext
+```
+
+## Translating existing code
+
+```bash
+externum translate script.py             # Python → Externum
+externum translate lib.rs --lang rust    # Rust → Externum
+externum translate script.py --report    # warnings and coverage
 ```

@@ -1,6 +1,6 @@
 # Syntax Reference
 
-Externum's syntax is indentation-based (like Python). A program is a
+Externum **v4.4.0 "Titan"** syntax is indentation-based (like Python). A program is a
 sequence of statements; comments start with `#`. Blank lines and
 comment-only lines do not affect indentation; indentation inside brackets is
 ignored (as in Python).
@@ -36,8 +36,12 @@ x = 42
 x += 1
 x *= 2
 a, b = 1, 2              # tuple unpacking
+a, *rest = [1, 2, 3]     # star unpacking
 d["k"] = "v"             # index assignment
 obj.attr = 5             # attribute assignment
+
+if (n := len(items)) > 10:   # walrus operator
+    print(n)
 ```
 
 ## Operators
@@ -49,9 +53,11 @@ obj.attr = 5             # attribute assignment
 | Logical | `and or not` (`&& ||` also work) |
 | Bitwise | `& \| ^ ~ << >>` |
 | Assignment | `= += -= *= /= //= **= &= \|= ^= <<= >>=` |
-| Other | ternary `a if cond else b` |
+| Other | ternary `a if cond else b`, walrus `:=`, pipeline operator |
 
-Precedence matches Python. Chained comparisons work: `0 < x &lt; 10`.
+Precedence matches Python. Chained comparisons work: `0 < x < 10`.
+The pipeline operator passes the left value as the first argument:
+`x |> f(a)` means `f(x, a)`.
 
 ```python
 x = 10 + 5 * 2            # 20
@@ -95,10 +101,17 @@ def add(a, b):
 def greet(name, greeting="hi", *args, **kwargs):
     print(greeting, name)
 
-def factorial(n: Int) -> Int:        # type annotations are optional
+def factorial(n: Int) -> Int:        # typed declaration
     if n <= 1:
         return 1
     return n * factorial(n - 1)
+
+fn square(x: Float) -> Float:        # `fn` is an alias for `def`
+    return x * x
+
+def defer_demo():
+    defer print("cleanup")           # runs on every exit path
+    print("work")
 
 # lambdas
 square = lambda x: x * x
@@ -129,7 +142,15 @@ class Animal:
 
 class Dog(Animal):                   # inheritance
     def speak(self):
+        super().speak()
         print("woof " + self.name)
+
+enum Color:                          # enums are values and constructors
+    RED
+    GREEN
+    BLUE
+
+print(Color.RED)                     # Color.RED
 ```
 
 ## Exceptions
@@ -150,13 +171,39 @@ raise ValueError("boom")
 assert x > 0
 ```
 
+## Pattern matching
+
+```python
+match value:
+    case 0:
+        print("zero")
+    case "a" | "b":              # alternation
+        print("a or b")
+    case [x, y]:                 # destructuring
+        print(x, y)
+    case n if n > 10:            # binding + guard
+        print("large", n)
+    case _:
+        print("other")
+```
+
+## Context managers
+
+```python
+with open("data.txt", "r") as f:
+    print(f.read())
+```
+
 ## Modules & standard library
 
 ```python
-
+import mathx
+import strings
 from structs import Stack
-
 ```
+
+Standard library modules: `structs`, `strings`, `mathx`, `fs`, `jsonx`,
+`net`, `drm`, `geometry`.
 
 ## Comprehensions
 
@@ -170,8 +217,11 @@ caps = {n: n.upper() for n in names}
 ```python
 msg = "Hello, " + "world!"
 print(f"value: {msg}")
+print(f"{ratio:.2f} {name!r}")       # format specs and conversions
 print("ab" * 3)
 print(s.strip().replace("a", "x").split(","))   # method chaining
+print("""multi-line
+string""")
 ```
 
 ## Interpolated strings ($"...")

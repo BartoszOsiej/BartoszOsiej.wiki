@@ -154,7 +154,7 @@ cargo run --release -- --connect 127.0.0.1:26400 --name Alice
 cargo run --release -- --connect 127.0.0.1:26400 --name Bob
 ```
 
-**Multiplayer (internet via playit.gg):** see [MULTIPLAYER.md](https://github.com/BartoszOsiej/VIVIA-Beyond-the-Known/blob/main/MULTIPLAYER.md)
+**Multiplayer (internet via playit.gg):** see the [NV2 Engine repository](https://github.com/BartoszOsiej/NV2_ENGINE) for the current multiplayer notes.
 
 ---
 

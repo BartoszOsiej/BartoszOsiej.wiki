@@ -110,9 +110,7 @@ is tried first. The docs stay free and keyless for everyone else.
 
 ## 📄 Sample files
 
-The two demo PDFs are generated from
-[`scripts/gen-sample-pdfs.mjs`](https://github.com/BartoszOsiej/Docs/blob/main/scripts/gen-sample-pdfs.mjs)
-(a dependency-free PDF writer) and live in `public/pdfs/`:
+The two demo PDFs are bundled with the module in `public/pdfs/`:
 
 - `sample-english.pdf` — 3 pages of English text
 - `sample-polish.pdf` — 2 pages of Polish text
@@ -120,4 +118,4 @@ The two demo PDFs are generated from
 ## 📚 Related
 
 - [Docs Hub](/)
-- [Project catalog](/docs/projects/)
+- [Project catalog](/projects/)
