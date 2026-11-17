@@ -23,11 +23,15 @@ Trial without a key:
 curl -fsSL https://raw.githubusercontent.com/Hartwell-Labs/talus-process-monitor/master/installer/install-talus.sh | sudo bash -s -- --skip-license
 ```
 
-Community edition (MIT):
+Community edition (MIT), current release **v0.8.6**:
 
 ```bash
-pip install talus-process-monitor && talus-monitor install
+curl -fLO https://download.hartwell-labs.pl/mit/0.8.6/talus-monitor
+chmod +x talus-monitor && sudo ./talus-monitor monitor
 ```
+
+`pip install talus-process-monitor && talus-monitor install` still works, but
+the package index can trail a release; the download host is always current.
 
 The installer verifies the download, activates the license, installs
 `talus-monitor-enterprise` to `/usr/local/bin`, adds the `talus` symlink,
@@ -42,7 +46,8 @@ sudo talus monitor --diagnose   # end-to-end self-test
 ```
 
 Talus attaches to `execve`, `openat`, `connect`, `accept`, `sendto` and
-`recvfrom`, and scores per-process file activity in a one-second window.
+`recvfrom`, and scores per-process *modifying* file activity in a one-second
+window. Read-only opens are streamed but never counted towards a burst.
 
 ## 4. License
 
@@ -58,11 +63,12 @@ to the machine; moving it is `deactivate` then `activate` on the new host. See
 ## 5. Response mode
 
 ```bash
-sudo talus monitor --auto-kill --alert-threshold 100
+sudo talus monitor --auto-kill --alert-threshold 200
 ```
 
 `--auto-kill` is Enterprise. Start without it, confirm the threshold against
-your workload, then enable response.
+your workload, then enable response. A burst at the threshold still needs
+corroborating evidence in 0.8.6 before it becomes a verdict.
 
 ## 6. Verify the dashboard
 

@@ -1,7 +1,8 @@
 # 📦 Talus — installation & operations
 
 **The wiki is the single source of truth for Talus documentation.** This page
-matches release **v0.8.4** and the current repository layout.
+matches the community release **v0.8.6** and the current repository layout.
+The licensed line ships on its own cadence and is currently at **v0.8.4**.
 
 ---
 
@@ -44,8 +45,8 @@ curl -fsSL https://raw.githubusercontent.com/Hartwell-Labs/talus-process-monitor
 Or download the release asset manually:
 
 ```bash
-curl -LO https://github.com/Hartwell-Labs/talus-process-monitor/releases/download/v0.8.4/talus-installer
-curl -LO https://github.com/Hartwell-Labs/talus-process-monitor/releases/download/v0.8.4/checksums-sha256.txt
+curl -LO https://github.com/Hartwell-Labs/talus-process-monitor/releases/download/v0.8.6/talus-installer
+curl -LO https://github.com/Hartwell-Labs/talus-process-monitor/releases/download/v0.8.6/checksums-sha256.txt
 sha256sum -c checksums-sha256.txt
 chmod +x talus-installer
 sudo ./talus-installer
@@ -73,12 +74,17 @@ sudo talus-installer --uninstall          # add --dry-run to see the list first
 
 ## 🧰 Community edition (MIT)
 
-The detection engine is MIT and can be installed from PyPI or the container
-image:
+The detection engine is MIT. The current agent binary is served directly from
+the download host (no package index in the path, no lag behind the release):
 
 ```bash
-pip install talus-process-monitor && talus-monitor install
+curl -fLO https://download.hartwell-labs.pl/mit/0.8.6/talus-monitor
+chmod +x talus-monitor && sudo ./talus-monitor monitor
 ```
+
+PyPI carries the installer wrapper (`pip install talus-process-monitor &&
+talus-monitor install`), but the package index can trail a release — check
+`talus-monitor --version` if you need 0.8.6 exactly. The container image is:
 
 ```bash
 docker pull ghcr.io/hartwell-labs/talus-process-monitor:latest
@@ -103,15 +109,19 @@ Artifacts are also served from Cloudflare R2 at
 
 | Line | URL | Access |
 |---|---|---|
-| MIT | `https://download.hartwell-labs.pl/mit/0.8.4/talus-monitor` | public, immutable, edge-cached |
+| MIT | `https://download.hartwell-labs.pl/mit/0.8.6/talus-monitor` | public, immutable, edge-cached |
 | Enterprise | `https://download.hartwell-labs.pl/enterprise/0.8.4/talus-monitor-enterprise` | requires `X-Talus-License` |
+
+The two lines are versioned independently. The landing page at
+<https://download.hartwell-labs.pl/> lists every retained release (five per
+line), its files, sizes and change summary.
 
 The Enterprise path verifies the key signature, checks that the license exists,
 is not revoked or expired, and has `tier = enterprise`. The bucket itself is
 private: there is no public bucket URL, so the license check cannot be bypassed.
 
 ```bash
-curl -fLO https://download.hartwell-labs.pl/mit/0.8.4/talus-monitor
+curl -fLO https://download.hartwell-labs.pl/mit/0.8.6/talus-monitor
 curl -fLO -H "X-Talus-License: $TALUS_LICENSE" \
   https://download.hartwell-labs.pl/enterprise/0.8.4/talus-monitor-enterprise
 ```

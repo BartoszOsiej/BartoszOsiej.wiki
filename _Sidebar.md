@@ -6,6 +6,7 @@
 ### Products
 
 - [Talus Process Monitor](projects/talus-process-monitor)
+  - [Releases](projects/talus-process-monitor/releases)
   - [Quickstart](projects/talus-process-monitor/quickstart)
   - [Installation](projects/talus-process-monitor/installation)
   - [Architecture](projects/talus-process-monitor/architecture)

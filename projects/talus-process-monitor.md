@@ -13,6 +13,32 @@ a sliding window to flag ransomware-style mass file access, and automatically
 > shipped with a commercial licensing system — Ed25519-signed keys and a
 > live activation backend on Cloudflare Workers + D1 (free tier).
 
+## 📌 Current release — v0.8.6 (2026-11-16)
+
+Artifacts (public, immutable, edge-cached):
+
+```bash
+curl -fLO https://download.hartwell-labs.pl/mit/0.8.6/talus-monitor
+chmod +x talus-monitor
+sudo ./talus-monitor monitor --auto-kill
+```
+
+v0.8.6 makes the burst detector evidence-gated:
+
+- a plain high write rate is counted and shown but no longer alerts on its own;
+  a burst needs a composite score of at least 35 (marker extension, ransom note
+  plus spread, or destructive activity plus spread),
+- read-only `openat` calls are tagged `EVENT_OPEN_READ` and no longer count
+  towards the 1-second window, so scanners, indexers and backups stay calm,
+- plain-burst verdicts for one PID collapse for 60 s,
+- `.trial.dat` left the license integrity HMAC, ending bogus `CONFIG_TAMPERED`
+  failures after the trial record was rewritten,
+- default `--alert-threshold` is 200 opens/s.
+
+Full detail: [Releases](releases.md) ·
+[GitHub release](https://github.com/Hartwell-Labs/talus-process-monitor/releases/tag/v0.8.6) ·
+[CHANGELOG](https://github.com/Hartwell-Labs/talus-process-monitor/blob/master/CHANGELOG.md).
+
 ---
 
 ## 🎯 What it does
@@ -51,6 +77,10 @@ See the [full architecture](/projects/talus-process-monitor/architecture) for th
 ## 🚀 Quick start
 
 ```bash
+# Community (MIT): prebuilt binary, embedded eBPF object
+curl -fLO https://download.hartwell-labs.pl/mit/0.8.6/talus-monitor
+chmod +x talus-monitor && sudo ./talus-monitor monitor
+
 # Enterprise: guided installer (license or trial), systemd, dashboard
 curl -fsSL https://raw.githubusercontent.com/Hartwell-Labs/talus-process-monitor/master/installer/install-talus.sh | sudo bash
 
@@ -81,12 +111,18 @@ example, `sudo talus-monitor monitor --json`).
 
 ## 🛡️ The ransomware heuristic
 
-> **For every PID, keep a 1-second sliding window of `openat` calls. If the
-> window contains ≥ N opens (default 50), emit an alert.**
+> **For every PID, keep a 1-second sliding window of modifying `openat` calls.
+> A window at or above the threshold (default 200) is evidence, not yet a
+> verdict: it alerts only when independent signals corroborate it.**
 
-- Sliding window, not a rate counter — bursts are caught as reliably as steady streams
+- Read-only opens are a separate event type (`EVENT_OPEN_READ`) and never count
+  towards the window — recursive scans, indexers and archive readers stay quiet
+- A plain burst needs a composite score of at least 35: a marker extension,
+  a ransom note plus spread, or destructive activity plus spread
+- Early verdicts (score ≥ 65 plus a marker or ransom note) can fire below the
+  configured threshold; plain-burst verdicts for one PID are collapsed for 60 s
 - Per-process isolation — no cross-process false positives
-- `--alert-threshold 0` disables the heuristic entirely
+- `--alert-threshold 0` disables the threshold heuristic entirely
 
 ## ◆ Licensing & Editions
 
@@ -97,8 +133,8 @@ MemGraph, C FFI) are unlocked by a paid license key.
 | Layer | Implementation |
 |---|---|
 | **Signed keys** | `base64(payload).base64(Ed25519 signature)` — the binary embeds the *public* key only; the signing key never leaves the owner's machine |
-| **Activation server** | Cloudflare Worker + D1 (free tier) at `talus-license-server.metaforicmail.workers.dev` — verifies signatures server-side, enforces expiry, revocation and seat limits, rate-limits to 5 attempts / 5 min per machine |
-| **Seat control** | Authoritative in D1 (`max_seats`); moving a machine is `deactivate` → `activate`; re-activation of the same machine is idempotent |
+| **Activation server** | Cloudflare Worker + shared Turso (libSQL) at `https://lic.hartwell-labs.pl` — verifies signatures server-side, enforces expiry, revocation and seat limits, rate-limits to 5 attempts / 5 min per machine. Primary and failover workers read the same database |
+| **Seat control** | Authoritative in Turso (`max_seats`); moving a machine is `deactivate` → `activate`; re-activation of the same machine is idempotent |
 | **Client hardening** | Local cache re-verified against the signed key on every load (fail-closed), SHA-256 trial integrity tag, downgrade protection, 30-day offline grace |
 | **Trial** | 30-day Enterprise trial on first run |
 
@@ -125,7 +161,7 @@ talus-process-monitor/
 ├── process-monitor-ebpf/     # Kernel side (#![no_std], aya-ebpf)
 ├── installer/                # Talus Enterprise installer (TUI + --no-tui)
 ├── license-keygen/           # Owner-only keygen CLI (keys live outside the repo)
-├── license-server/           # Cloudflare Worker + D1 activation backend
+├── license-server/           # Cloudflare Worker: activation API + download host
 ├── pypi/                     # talus-process-monitor wrapper
 ├── talus-tauri/              # Desktop dashboard
 ├── go-web/                   # Local Go dashboard

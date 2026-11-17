@@ -220,13 +220,29 @@ Signal handling (`install_signal_handler`) sets an atomic `QUIT` flag on
 
 The ransomware heuristic is deliberately simple and observable:
 
-> **For every PID, keep a 1-second sliding window of `openat` calls. If the
-> window contains ≥ N opens (default 50), emit an alert.**
+> **For every PID, keep a 1-second sliding window of *modifying* `openat`
+> calls. A window at the threshold (default 200) is evidence, not a verdict:**
+> **it alerts only when the composite risk score reaches 35.**
 
 Design decisions:
 
-- **Sliding window, not a rate counter** — a burst of 50 opens in 100 ms is
-  just as alarming as 50 opens spread over a full second, and the window
+- **Evidence gates the verdict** — a plain burst with `score: 0` and no reasons
+  (backup, archive extraction, package install, dataset generator) is counted
+  and shown but does not alert. A marker extension (35–40), a ransom note plus
+  spread (35), or destructive activity plus spread (35) corroborates it.
+- **Early verdicts** — below the threshold, a score of 65 plus a marker or
+  ransom note in the window can fire. Early verdicts are exempt from the
+  plain-burst cooldown.
+- **Plain-burst cooldown** — repeat plain-burst verdicts for the same PID are
+  collapsed for 60 s, so a long job that pauses and starts a new window does
+  not re-alert every second.
+- **Only modifying opens count** — the eBPF program reads the `openat` flags
+  and emits plain `O_RDONLY` opens as `EVENT_OPEN_READ` (type 11, unchanged
+  payload). Scanners, indexers and archive readers cannot reach the threshold;
+  an encryptor still writes everything it encrypts. `O_DIRECTORY` traversal is
+  dropped in the kernel.
+- **Sliding window, not a rate counter** — a burst of 200 opens in 100 ms is
+  just as alarming as 200 opens spread over a full second, and the window
   captures both without hysteresis or smoothing artifacts.
 - **Per-process isolation** — `Cache2 I/O` hammering the Firefox cache does
   not alert because of what the browser is doing; it alerts on its *own* rate
@@ -235,7 +251,8 @@ Design decisions:
   `/dev` are kernel interfaces rather than data access, and daemons such as
   `systemd-udevd` scan them continuously. They do not enter the window.
   `/dev/shm` is a real tmpfs and is still counted.
-- **Threshold `0` disables** the heuristic entirely for quiet deployments.
+- **Threshold `0` disables** the threshold heuristic entirely for quiet
+  deployments.
 - **Fixed 1 s window** keeps memory bounded: each tracked PID holds at most a
   handful of `Instant`s, and eviction is amortized O(1).
 
@@ -311,9 +328,12 @@ openat entry   ──► EVENTS map ──► perf buffer ──► Msg::Event �
 
 ### Change the alert heuristic
 
-- Threshold: CLI flag `--alert-threshold` (default 50).
+- Threshold: CLI flag `--alert-threshold` (default 200).
+- Evidence floor: `BURST_MIN_SCORE` (35) and `EARLY_SCORE` (65) in `monitor.rs`.
+- Cooldown: `PLAIN_BURST_COOLDOWN` in `monitor.rs`.
 - Window length: `WINDOW_SECS` in `monitor.rs`.
-- Trigger semantics: the exact `== threshold` comparison in `handle_event`.
+- Trigger semantics: the `== threshold` comparison plus the evidence gate in
+  `handle_event`.
 
 ### Add an output mode
 
@@ -358,7 +378,7 @@ spanning four components:
                                    │ • PUBLIC key only           │
                                    │ • signature, expiry,        │
                                    │   revocation checks         │
-                                   │ • seat limits in D1         │
+                                   │ • seat limits in Turso      │
                                    │ • rate limit 5/5min/machine │
                                    └─────────────────────────────┘
 ```
@@ -369,7 +389,7 @@ spanning four components:
 |---|---|---|
 | Keygen CLI | `license-keygen/` | private key at `~/.secrets/talus/license-keys/` (never in repo) |
 | License module | `process-monitor/src/license.rs` | `PUBLIC_KEY_BYTES` embedded at compile time, XOR `KEY_CHECKSUM` derived from it |
-| Activation server | `license-server/` (Cloudflare Worker + D1, free tier) | `LICENSE_PUBLIC_KEY_HEX` var + `ADMIN_TOKEN` secret |
+| Activation server | `license-server/` (Cloudflare Worker + Turso, free tier; primary and failover share state) | `LICENSE_PUBLIC_KEY_HEX` var + `ADMIN_TOKEN` secret |
 | Ops scripts | `scripts/` (issue / revoke / list-activations / health-check) | owner's admin token |
 
 ### Activation flow
@@ -378,8 +398,7 @@ spanning four components:
 2. Binary verifies the Ed25519 signature locally, computes the machine
    fingerprint (`T-…`), and POSTs `{license_key, machine_id, hostname,
    version}` to the activation server (default
-   `https://talus-license-server.metaforicmail.workers.dev`, override via
-   `TALUS_LICENSE_SERVER`).
+   `https://lic.hartwell-labs.pl`, override via `TALUS_LICENSE_SERVER`).
 3. Server re-verifies the signature, checks expiry, revocation
    (`licenses.revoked` + `revocations`), and seats (`max_seats` from the
    signed payload's `seat_count`); same-machine re-activation returns the
@@ -394,7 +413,7 @@ spanning four components:
 
 - The signing key exists on the owner's machine only; neither the binary nor
   the server can mint licenses.
-- Server-side state (D1) is the source of truth for revocation and seats.
+- Server-side state (Turso, shared by primary and failover) is the source of truth for revocation and seats. A frozen D1 snapshot from 2026-09-18 is retained for disaster recovery.
 - The local cache and trial marker are tamper-evident (cache ↔ signed-key
   binding; SHA-256 trial tag) — documented as tamper-*resistance*, not
   protection against a fully compromised binary (see SECURITY.md).

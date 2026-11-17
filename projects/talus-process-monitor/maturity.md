@@ -135,7 +135,7 @@ Level 20  ▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓ Ent
 | **Signed license keys** | Ed25519 (`payload.signature`); public key embedded in the binary, private key held **outside the repository** at `~/.secrets/talus/license-keys/` |
 | **Key hygiene** | Leaked keypair (was committed to git history) rotated 2026-09-17; `talus-keygen` enforces repo-external key storage with 0700/0600 permissions; `.gitignore` blocks all secret patterns |
 | **Activation server** | Cloudflare Worker + Turso, free tier (D1 snapshot retained) — server-side signature verification, expiry, revocation, seat limits, rate limiting (see `license-server/`) |
-| **Seat enforcement** | Authoritative in D1 (`max_seats`); idempotent re-activation; token-gated deactivation |
+| **Seat enforcement** | Authoritative in Turso (`max_seats`), shared by primary and failover; idempotent re-activation; token-gated deactivation |
 | **Client hardening** | License cache re-verified against the signed key on every load (fail-closed); SHA-256 trial integrity tag; downgrade protection |
 | **Ops tooling** | `scripts/issue-license.sh`, `revoke-license.sh`, `list-activations.sh`, `health-check.sh`; admin API behind a Workers secret |
 | **Sales readiness** | EULA template, pricing structure (no amounts), customer activation guide, first-license runbook |
