@@ -20,6 +20,7 @@
 | Novactorio | private repository | [Overview](projects/factorio-web-game) · [Backend](projects/factorio-web-game/backend) |
 | Promptbox | [BartoszOsiej/Promptbox](https://github.com/BartoszOsiej/Promptbox) | [Overview](projects/prompt-inbox) |
 | LinkShort | [BartoszOsiej/Shortlink](https://github.com/BartoszOsiej/Shortlink) | [Overview](projects/fastapi-url) · [API reference](projects/fastapi-url/api-reference) · [Deployment](projects/fastapi-url/deployment) |
+| HWL OS | [BartoszOsiej/hwl](https://github.com/BartoszOsiej/hwl) | [Overview](projects/hwl-os) · [Installation](projects/hwl-os/installation) · [Repository](projects/hwl-os/repository) · [Lines](projects/hwl-os/lines) |
 | PQGuard | [Hartwell-Labs/quantum-shield](https://github.com/Hartwell-Labs/quantum-shield) | [Overview](projects/pqguard) |
 
 ## 📌 Not listed

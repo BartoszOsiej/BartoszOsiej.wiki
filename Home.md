@@ -19,6 +19,7 @@ Engineering documentation for the products we build and maintain. Written from t
 | **Novactorio** | Browser factory game | [Overview](projects/factorio-web-game) · [Backend](projects/factorio-web-game/backend) |
 | **Promptbox** | Prompt inbox | [Overview](projects/prompt-inbox) |
 | **LinkShort** | URL shortener service | [Overview](projects/fastapi-url) · [API reference](projects/fastapi-url/api-reference) · [Deployment](projects/fastapi-url/deployment) |
+| **HWL OS** | Arch-based Linux distribution · four lines | [Overview](projects/hwl-os) · [Installation](projects/hwl-os/installation) · [Repository](projects/hwl-os/repository) · [Lines](projects/hwl-os/lines) |
 | **PQGuard** | Post-quantum file encryption | [Overview](projects/pqguard) · [Tests](projects/pqguard/tests) |
 
 ## Guides
