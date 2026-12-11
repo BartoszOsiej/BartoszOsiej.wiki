@@ -1,7 +1,7 @@
 # The [hwl] repository
 
-`[hwl]` holds **only what Arch does not ship** — otherwise the GitHub Pages
-repository would blow its limits. Everything else comes from the official mirrors.
+`[hwl]` holds **only what Arch does not ship**; otherwise the GitHub Pages
+repository would exceed its limits. Everything else comes from the official mirrors.
 
 > Server: `https://hwl.hartwell-labs.pl/$arch`
 > Key fingerprint: `913F 6098 D9F6 C0FA 1869 0440 2379 EFF1 3B2A 5F41`
@@ -21,7 +21,7 @@ sudo pacman -Sy
 ```
 
 Signature verification is required, not optional. The key has to be locally signed,
-otherwise pacman rejects the database — and rightly so.
+otherwise pacman rejects the database, as it should.
 
 ## Packages
 
@@ -34,7 +34,7 @@ otherwise pacman rejects the database — and rightly so.
 
 ## OnlyOffice outside the repository
 
-`onlyoffice-bin` is 368 MB — over the 100 MB per-file limit of a git repository. It
+`onlyoffice-bin` is 368 MiB, over the 100 MiB per-file limit of a git repository. It
 ships as a release asset instead; no compiling, no AUR:
 
 ```bash
@@ -63,7 +63,7 @@ Arch container on every push that touches `hwl-pkgs/`.
 | Stage | Behaviour |
 |---|---|
 | Build | Always; packages are attached to the run as an artifact |
-| Signing | Only with the `HWL_REPO_GPG_PASS` secret — the key has a passphrase |
+| Signing | Only with the `HWL_REPO_GPG_PASS` secret, because the key has a passphrase |
 | Publish | Clone `gh-pages`, add packages, `repo-add --sign`, push (never force) |
 
 The workflow clones `gh-pages` instead of force-pushing so it cannot wipe the site,

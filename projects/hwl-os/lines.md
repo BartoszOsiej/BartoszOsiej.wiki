@@ -12,7 +12,7 @@ rice from `/etc/skel`, the same keybindings. What differs is the kernel and the 
 
 ## FOAL
 
-An everyday system designed around 8 GB of RAM. No Steam, no office ballast.
+An everyday system designed around 8 GB of RAM, without gaming or office bloat.
 
 | Layer | Contents |
 |---|---|
@@ -31,8 +31,8 @@ An everyday system designed around 8 GB of RAM. No Steam, no office ballast.
 | Performance | gamemode, mangohud, gamescope |
 | Desktop | Hyprland by default; `plasma-meta` optional for HDR/VRR |
 
-> NVIDIA Maxwell (580xx) drivers are not part of Arch and are not in `[hwl]` yet —
-> they are the next package to build. The Intel iGPU is enough for the first boot.
+> NVIDIA Maxwell (580xx) drivers are not part of Arch and are not in `[hwl]` yet.
+> They are the next package to build. The Intel iGPU is enough for the first boot.
 
 ## Office
 
@@ -40,7 +40,7 @@ An everyday system designed around 8 GB of RAM. No Steam, no office ballast.
 |---|---|
 | Documents | libreoffice-fresh (compatibility base), `onlyoffice-bin` (our package) |
 | PDF and OCR | papers, okular, tesseract (+ Polish data), ghostscript |
-| Fonts | ttf-liberation, ttf-carlito, ttf-caladea — Arial/Calibri/Cambria metrics |
+| Fonts | ttf-liberation, ttf-carlito, ttf-caladea (Arial, Calibri and Cambria metrics) |
 | Print and scan | cups, cups-pdf, hplip, sane, sane-airscan, simple-scan |
 | Remote work | thunderbird, nextcloud-client, remmina, keepassxc |
 | Graphics | gimp, inkscape |
@@ -60,4 +60,4 @@ An everyday system designed around 8 GB of RAM. No Steam, no office ballast.
 ## See also
 
 - [Overview](/projects/hwl-os) · [Installation](/projects/hwl-os/installation) · [Repository](/projects/hwl-os/repository)
-- <https://hwl.hartwell-labs.pl/lines/> — the same content on the public site
+- <https://hwl.hartwell-labs.pl/lines/>: the same content on the public site
