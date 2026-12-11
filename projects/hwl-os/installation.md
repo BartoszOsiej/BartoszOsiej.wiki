@@ -5,7 +5,7 @@ system is built on your disk from Arch packages plus the `[hwl]` repository.
 
 > Release 0.1.0 — ISO 984 MB, boots in BIOS and UEFI.
 
-## 1 Download and write the medium
+## 1. Download and write the medium
 
 ```bash
 curl -LO https://github.com/BartoszOsiej/hwl/releases/latest/download/hwl-os-0.1.0-x86_64.iso
@@ -13,7 +13,7 @@ lsblk                                  # check twice: partition, not the disk wi
 sudo dd if=hwl-os-0.1.0-x86_64.iso of=/dev/sdX bs=4M status=progress oflag=sync
 ```
 
-## 2 Run the installer
+## 2. Run the installer
 
 You land in a root console. The installer refuses to run without root and never
 lists the disk your running system is on.
@@ -37,7 +37,7 @@ full commands without touching anything.
 | Account | `hwl` in group `wheel`, sudoers entry, rice copied from `/etc/skel` |
 | Services | NetworkManager, timesyncd, fstrim, sddm; snapper on `@snapshots` |
 
-## 3 First minutes after install
+## 3. First minutes after install
 
 ```bash
 passwd
