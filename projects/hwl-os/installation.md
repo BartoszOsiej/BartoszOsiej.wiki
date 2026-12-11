@@ -1,11 +1,11 @@
-# 🧰 Installing HWL OS
+# Installing HWL OS
 
 Netinstall, not a disk image: the ISO carries an installer and a kernel, and the
 system is built on your disk from Arch packages plus the `[hwl]` repository.
 
 > Release 0.1.0 — ISO 984 MB, boots in BIOS and UEFI.
 
-## 1️⃣ Download and write the medium
+## 1 Download and write the medium
 
 ```bash
 curl -LO https://github.com/BartoszOsiej/hwl/releases/latest/download/hwl-os-0.1.0-x86_64.iso
@@ -13,7 +13,7 @@ lsblk                                  # check twice: partition, not the disk wi
 sudo dd if=hwl-os-0.1.0-x86_64.iso of=/dev/sdX bs=4M status=progress oflag=sync
 ```
 
-## 2️⃣ Run the installer
+## 2 Run the installer
 
 You land in a root console. The installer refuses to run without root and never
 lists the disk your running system is on.
@@ -37,7 +37,7 @@ full commands without touching anything.
 | Account | `hwl` in group `wheel`, sudoers entry, rice copied from `/etc/skel` |
 | Services | NetworkManager, timesyncd, fstrim, sddm; snapper on `@snapshots` |
 
-## 3️⃣ First minutes after install
+## 3 First minutes after install
 
 ```bash
 passwd
@@ -47,7 +47,7 @@ sudo pacman-key --lsign-key 913F6098D9F6C0FA186904402379EFF13B2A5F41
 
 Then add `[hwl]` to `/etc/pacman.conf` — see [Repository](/projects/hwl-os/repository).
 
-## ⚠️ Limitations in 0.1.0
+## Limitations in 0.1.0
 
 | Limitation | Meaning |
 |---|---|
@@ -57,7 +57,7 @@ Then add `[hwl]` to `/etc/pacman.conf` — see [Repository](/projects/hwl-os/rep
 | Starting password | Equals the username; change it immediately. |
 | Not tested on hardware | `--list` and `--dry-run` verified on a real disk, ISO booted in QEMU; a full install to disk has not been performed. |
 
-## 🔗 See also
+## See also
 
 - [Repository](/projects/hwl-os/repository) — `[hwl]`, packages, OnlyOffice, verification
 - [Lines](/projects/hwl-os/lines) — what each line ships

@@ -1,4 +1,4 @@
-# 🧩 HWL OS lines
+# HWL OS lines
 
 Four package sets on one shared core: Hyprland, waybar, foot, wofi, sddm, the same
 rice from `/etc/skel`, the same keybindings. What differs is the kernel and the tools.
@@ -10,7 +10,7 @@ rice from `/etc/skel`, the same keybindings. What differs is the kernel and the 
 | [Office](#-office) | `linux-lts` | Documents, printing, scanning, remote work |
 | [Cybersecurity](#-cybersecurity) | `linux-lts` | Offensive tooling, audits, anonymisation |
 
-## 🦌 FOAL
+## FOAL
 
 An everyday system designed around 8 GB of RAM. No Steam, no office ballast.
 
@@ -21,7 +21,7 @@ An everyday system designed around 8 GB of RAM. No Steam, no office ballast.
 | Polish | hyprpaper, hyprlock, hypridle, mako, cliphist, wl-clip-persist, polkit-gnome |
 | Typography | JetBrainsMono Nerd Font, Noto, DejaVu; qt6ct and qt6-wayland for Qt apps |
 
-## 🎮 Gaming
+## Gaming
 
 | Layer | Contents |
 |---|---|
@@ -34,7 +34,7 @@ An everyday system designed around 8 GB of RAM. No Steam, no office ballast.
 > NVIDIA Maxwell (580xx) drivers are not part of Arch and are not in `[hwl]` yet —
 > they are the next package to build. The Intel iGPU is enough for the first boot.
 
-## 📄 Office
+## Office
 
 | Layer | Contents |
 |---|---|
@@ -45,7 +45,7 @@ An everyday system designed around 8 GB of RAM. No Steam, no office ballast.
 | Remote work | thunderbird, nextcloud-client, remmina, keepassxc |
 | Graphics | gimp, inkscape |
 
-## 🛡️ Cybersecurity
+## Cybersecurity
 
 | Area | Tools |
 |---|---|
@@ -57,7 +57,7 @@ An everyday system designed around 8 GB of RAM. No Steam, no office ballast.
 | Anonymisation | tor, torsocks, proxychains-ng, macchanger |
 | Hygiene | keepassxc, lynis |
 
-## 🔗 See also
+## See also
 
 - [Overview](/projects/hwl-os) · [Installation](/projects/hwl-os/installation) · [Repository](/projects/hwl-os/repository)
 - <https://hwl.hartwell-labs.pl/lines/> — the same content on the public site

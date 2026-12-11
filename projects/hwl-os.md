@@ -1,4 +1,4 @@
-# 🦌 HWL OS
+# HWL OS
 
 **HWL OS** is Hartwell Labs' Linux distribution built on **Arch Linux**. Four lines
 share one foundation — desktop, installer, packaging model — and differ only in the
@@ -8,7 +8,7 @@ toolset they ship.
 > Source: [BartoszOsiej/hwl](https://github.com/BartoszOsiej/hwl)
 > ISO: [releases](https://github.com/BartoszOsiej/hwl/releases)
 
-## 📋 The four lines
+## The four lines
 
 | Line | Kernel | For |
 |---|---|---|
@@ -20,7 +20,7 @@ toolset they ship.
 Every line uses the same desktop (Hyprland + waybar + foot + wofi + sddm), the same
 rice from `/etc/skel` and the same keybindings. Details: [Lines](/projects/hwl-os/lines).
 
-## 🧱 Design decisions
+## Design decisions
 
 | Decision | Reason |
 |---|---|
@@ -32,7 +32,7 @@ rice from `/etc/skel` and the same keybindings. Details: [Lines](/projects/hwl-o
 | **btrfs with subvolumes** | `@`, `@home`, `@snapshots`, `@log`, `@cache` mounted with `compress=zstd:3,noatime`. |
 | **systemd-boot** | Simple, no extraneous boot loader configuration. |
 
-## 🚀 Quick start
+## Quick start
 
 ```bash
 curl -LO https://github.com/BartoszOsiej/hwl/releases/latest/download/hwl-os-0.1.0-x86_64.iso
@@ -47,23 +47,23 @@ hwl-installer
 Full walkthrough and limitations: [Installation](/projects/hwl-os/installation).
 Repository setup and packages: [Repository](/projects/hwl-os/repository).
 
-## 📊 Status — 0.1.0
+## Status — 0.1.0
 
 | Component | State | Evidence |
 |---|---|---|
-| ISO boot | ✅ works | QEMU reaches “Welcome to HWL OS 0.1.0 (LIVE)”, mounts `/dev/sr0` and squashfs |
-| Repository signature | ✅ works | `pacman -Sy` with `SigLevel = Required DatabaseOptional` on a clean keyring |
-| Line images | ✅ built | FOAL and Office mounted and checked: user `hwl` uid 1000, sddm, NetworkManager, `PRETTY_NAME` |
-| Installer | ✅ verified in plan mode | `--list` and `--dry-run` on real hardware, 34 steps, correct partition names |
-| CI | ✅ green | Packages build in an Arch container |
-| Install to disk | ⚠️ not tested | Needs a spare disk to wipe |
-| Boot via firmware loader | ⚠️ not tested | QEMU booted with `-kernel`; syslinux/systemd-boot not exercised |
-| LUKS, dual-boot | ❌ not implemented | Planned as installer options |
+| ISO boot |  works | QEMU reaches “Welcome to HWL OS 0.1.0 (LIVE)”, mounts `/dev/sr0` and squashfs |
+| Repository signature |  works | `pacman -Sy` with `SigLevel = Required DatabaseOptional` on a clean keyring |
+| Line images |  built | FOAL and Office mounted and checked: user `hwl` uid 1000, sddm, NetworkManager, `PRETTY_NAME` |
+| Installer |  verified in plan mode | `--list` and `--dry-run` on real hardware, 34 steps, correct partition names |
+| CI |  green | Packages build in an Arch container |
+| Install to disk |  not tested | Needs a spare disk to wipe |
+| Boot via firmware loader |  not tested | QEMU booted with `-kernel`; syslinux/systemd-boot not exercised |
+| LUKS, dual-boot |  not implemented | Planned as installer options |
 
 We do not call 0.1.0 production ready. The full, dated list lives in
 [STATUS.md](https://github.com/BartoszOsiej/hwl/blob/main/STATUS.md).
 
-## 📁 Repository layout
+## Repository layout
 
 ```
 hwl-os/          four mkosi lines (configs, mkosi.extra, mkosi.finalize)
@@ -73,7 +73,7 @@ hwl-pkgs/        PKGBUILDs for the [hwl] packages
 site/            hwl.hartwell-labs.pl sources + .md/llms.txt generator
 ```
 
-## 🔗 Links
+## Links
 
 - Public site: <https://hwl.hartwell-labs.pl>
 - Package repository: <https://hwl.hartwell-labs.pl/x86_64/hwl.db.tar.gz>
